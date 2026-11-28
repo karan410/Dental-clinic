@@ -1,0 +1,379 @@
+/* Marigold Dental — Colorful 3D Tactile Editorial Styles & Animations */
+
+/* Tactile 3D Brand Orb */
+.brand-orb {
+  background: radial-gradient(circle at 32% 28%, #FFE291 0%, #F3A833 55%, #D9682B 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.7),
+    0 3px 6px rgba(217, 104, 43, 0.35);
+}
+
+/* Tactile 3D Sculpted Pill Buttons */
+.btn-3d-coral {
+  background: linear-gradient(180deg, #EE6B4E 0%, #DA4B2F 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.45),
+    0 5px 0 #A22E18,
+    0 14px 26px -8px rgba(218, 75, 47, 0.48);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-3d-coral:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.55),
+    0 7px 0 #A22E18,
+    0 18px 30px -8px rgba(218, 75, 47, 0.54);
+}
+
+.btn-3d-coral:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.3),
+    0 2px 0 #A22E18,
+    0 6px 12px -4px rgba(218, 75, 47, 0.36);
+}
+
+.btn-3d-emerald {
+  background: linear-gradient(180deg, #2B8D78 0%, #1C6354 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.38),
+    0 4px 0 #104136,
+    0 12px 22px -6px rgba(28, 99, 84, 0.45);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-3d-emerald:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    0 6px 0 #104136,
+    0 16px 26px -6px rgba(28, 99, 84, 0.5);
+}
+
+.btn-3d-emerald:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.25),
+    0 2px 0 #104136,
+    0 6px 12px -4px rgba(28, 99, 84, 0.35);
+}
+
+.btn-3d-soft {
+  background: linear-gradient(180deg, #FFFDF9 0%, #F4E6D3 100%);
+  border: 1px solid rgba(31, 24, 21, 0.14);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.8),
+    0 3px 0 rgba(31, 24, 21, 0.14);
+}
+
+/* Soft 3D Headline & Quote Depth */
+.headline-3d {
+  text-shadow: 0 3px 0 rgba(243, 168, 51, 0.32);
+}
+
+.quote-3d {
+  text-shadow: 0 4px 0 rgba(228, 91, 62, 0.22);
+}
+
+.quote-3d-sage {
+  text-shadow: 0 4px 0 rgba(31, 110, 93, 0.22);
+}
+
+.quote-3d-lavender {
+  text-shadow: 0 4px 0 rgba(122, 110, 194, 0.22);
+}
+
+/* 3D Layered Arch Photo Depth */
+.arch-3d {
+  box-shadow:
+    0 24px 44px -16px rgba(31, 24, 21, 0.24),
+    0 8px 18px -8px rgba(228, 91, 62, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.65);
+}
+
+/* Colorful 3D Pebble Number Badges in Treatments List */
+.num-pebble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  color: #FCF7F0;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.treatment-row:hover .num-pebble,
+.treatment-row.is-open .num-pebble {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.pebble-coral {
+  background: linear-gradient(145deg, #F07358 0%, #D94E32 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 4px 0 #A5321D, 0 8px 14px -4px rgba(217, 78, 50, 0.4);
+}
+
+.pebble-marigold {
+  color: #1F1815;
+  background: linear-gradient(145deg, #FFD067 0%, #EB9B21 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.65), 0 4px 0 #B9720D, 0 8px 14px -4px rgba(235, 155, 33, 0.42);
+}
+
+.pebble-emerald {
+  background: linear-gradient(145deg, #329A83 0%, #1C6656 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4), 0 4px 0 #11453A, 0 8px 14px -4px rgba(28, 102, 86, 0.4);
+}
+
+.pebble-lavender {
+  background: linear-gradient(145deg, #988DE0 0%, #6D60B8 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 4px 0 #4B3F91, 0 8px 14px -4px rgba(109, 96, 184, 0.4);
+}
+
+.pebble-blush {
+  background: linear-gradient(145deg, #F7AE9B 0%, #DE725C 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.5), 0 4px 0 #AC4B38, 0 8px 14px -4px rgba(222, 114, 92, 0.4);
+}
+
+/* Tactile 3D Plus Orb in Treatments */
+.treatment-plus {
+  background: linear-gradient(180deg, #FFFDF9 0%, #F1DFC9 100%);
+  border: 1px solid rgba(31, 24, 21, 0.16);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.8),
+    0 3px 0 rgba(31, 24, 21, 0.14);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.treatment-row.is-open .treatment-plus {
+  background: linear-gradient(180deg, #EE6B4E 0%, #D94B2F 100%);
+  border-color: #A22E18;
+  color: #FCF7F0;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.4), 0 3px 0 #A22E18;
+}
+
+/* Smooth underline-only inputs (no boxes) */
+.underline-input {
+  border: none;
+  border-bottom: 1.5px solid rgba(31, 24, 21, 0.28);
+  border-radius: 0;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.underline-input:focus {
+  outline: none;
+  border-bottom-color: #E45B3E;
+  box-shadow: 0 2px 0 0 rgba(228, 91, 62, 0.5);
+}
+
+/* Warm editorial color grading for Unsplash photography */
+.warm-photo {
+  filter: sepia(0.08) saturate(1.03) contrast(1.02) brightness(1.02);
+}
+
+.warm-studio-photo {
+  filter: sepia(0.14) saturate(0.98) hue-rotate(-5deg) brightness(1.01);
+}
+
+/* Treatments accordion smooth grid height transition */
+.treatment-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.treatment-panel-inner {
+  overflow: hidden;
+}
+
+.treatment-row.is-open .treatment-panel {
+  grid-template-rows: 1fr;
+}
+
+.treatment-row.is-open .plus-vert {
+  opacity: 0;
+}
+
+/* Floating 3D Orbs around Hero Character */
+.float-orb-slow {
+  animation: orb-bob 4.6s ease-in-out infinite;
+}
+
+.float-orb-reverse {
+  animation: orb-bob-reverse 5.2s ease-in-out infinite;
+}
+
+@keyframes orb-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes orb-bob-reverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+/* Custom Dental Explorer Cursor */
+body.dental-tool-active,
+body.dental-tool-active * {
+  cursor: none !important;
+}
+
+.dental-cursor {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  will-change: transform, opacity;
+}
+
+.dental-cursor.is-visible {
+  opacity: 1;
+}
+
+/* Speech Bubble Pop */
+.speech-bubble {
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transform-origin: bottom left;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.speech-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Character Expressive States */
+#char-head,
+#char-eyebrows,
+#brow-left,
+#brow-right,
+#pupil-left,
+#pupil-right {
+  will-change: transform;
+}
+
+/* Subtle nervous sweat drop bobbing */
+.sweat-drop {
+  animation: sweat-pulse 3.2s ease-in-out infinite;
+  transform-origin: 279px 154px;
+}
+
+@keyframes sweat-pulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translateY(3px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Panicked Tooth Tremble Keyframe */
+#hero-character.is-panicked #char-mouth-group {
+  animation: tooth-tremble 0.11s linear infinite;
+  transform-origin: 210px 274px;
+}
+
+@keyframes tooth-tremble {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate(-1.4px, 0.6px) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate(1.4px, -0.5px) rotate(0.4deg);
+  }
+  75% {
+    transform: translate(-1px, -0.5px) rotate(-0.25deg);
+  }
+  100% {
+    transform: translate(1px, 0.5px) rotate(0.25deg);
+  }
+}
+
+/* Tear Streams & Falling Glistening Drops */
+#char-tears {
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+#hero-character.is-panicked #char-tears {
+  opacity: 1;
+}
+
+#hero-character.is-panicked .tear-drop-1 {
+  animation: tear-fall 0.85s cubic-bezier(0.45, 0.05, 0.75, 0.9) infinite;
+}
+
+#hero-character.is-panicked .tear-drop-2 {
+  animation: tear-fall 0.85s cubic-bezier(0.45, 0.05, 0.75, 0.9) 0.42s infinite;
+}
+
+#hero-character.is-panicked .tear-ribbon {
+  animation: ribbon-shimmer 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes tear-fall {
+  0% {
+    transform: translateY(-4px) scale(0.75);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(42px) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes ribbon-shimmer {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0.72;
+  }
+  100% {
+    stroke-dashoffset: -12;
+    opacity: 0.95;
+  }
+}
+
+/* Smooth booking confirmation reveal */
+.form-confirmation {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.form-confirmation.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect reduced motion gently while still preserving interactive cues */
+@media (prefers-reduced-motion: reduce) {
+  #hero-character.is-panicked #char-mouth-group {
+    animation-duration: 0.35s;
+  }
+  .sweat-drop,
+  .float-orb-slow,
+  .float-orb-reverse {
+    animation: none;
+  }
+}
