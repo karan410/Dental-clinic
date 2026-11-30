@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit &amp; Book on WhatsApp — Marigold Dental</title>
+  <meta name="description" content="Visit Marigold Dental in Indiranagar, Bengaluru or send your gentle visit request straight to WhatsApp." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FCF7F0',
+            sand: '#F5E7D6',
+            espresso: '#1F1815',
+            charcoal: '#5A4F48',
+            terracotta: '#E45B3E',
+            'terracotta-dark': '#C44227',
+            sage: '#1F6E5D',
+            marigold: '#F3A833',
+            blush: '#F49D88',
+            lavender: '#7A6EC2',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-marigold/30 selection:text-espresso overflow-x-hidden">
+
+  <!-- Multi-Page Header -->
+  <header id="site-header" class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+      <a href="index.html" class="inline-flex items-center gap-2.5 font-serif text-xl sm:text-2xl font-medium tracking-tight text-espresso hover:text-terracotta transition-colors">
+        <span class="brand-orb inline-block h-3.5 w-3.5 rounded-full" aria-hidden="true"></span>
+        <span>Marigold Dental</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-[15px] font-medium text-charcoal">
+        <a href="index.html" class="hover:text-terracotta transition-colors">Studio Play</a>
+        <a href="treatments.html" class="hover:text-terracotta transition-colors">Treatments</a>
+        <a href="dr-meera.html" class="hover:text-sage transition-colors">Dr. Meera</a>
+        <a href="patient-notes.html" class="hover:text-lavender transition-colors">Patient Notes</a>
+        <a href="visit.html" class="nav-link-active" aria-current="page">Visit Us</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#booking-form" class="btn-3d-coral inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-cream">
+          Book Now
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="btn-3d-soft md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-espresso"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="2.5" y1="5.5" x2="15.5" y2="5.5" />
+            <line x1="2.5" y1="12.5" x2="15.5" y2="12.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-espresso/10 bg-cream px-5 py-4">
+      <div class="flex flex-col gap-3 text-base font-medium text-charcoal">
+        <a href="index.html" class="mobile-nav-link py-1.5 hover:text-terracotta">Studio Play</a>
+        <a href="treatments.html" class="mobile-nav-link py-1.5 hover:text-terracotta">Treatments</a>
+        <a href="dr-meera.html" class="mobile-nav-link py-1.5 hover:text-sage">Dr. Meera</a>
+        <a href="patient-notes.html" class="mobile-nav-link py-1.5 hover:text-lavender">Patient Notes</a>
+        <a href="visit.html" class="mobile-nav-link py-1.5 text-terracotta font-semibold" aria-current="page">Visit Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Visit & Direct-to-WhatsApp Booking Section -->
+    <section id="visit" class="relative overflow-hidden bg-cream py-14 sm:py-20 lg:py-24">
+      <div class="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-marigold/18 blur-3xl" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+          <!-- Left: Address, Hours, Direct Contact & 3D Arched Studio Photo -->
+          <div class="lg:col-span-5 space-y-8">
+            <div>
+              <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-sage font-semibold mb-3">
+                Visit the Studio
+              </p>
+              <h1 class="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-espresso leading-[1.08]">
+                Come say hello in <span class="italic text-terracotta headline-3d">Indiranagar.</span>
+              </h1>
+            </div>
+
+            <div class="space-y-6 border-t border-espresso/15 pt-6 text-base text-charcoal">
+              <div>
+                <p class="text-xs uppercase tracking-[0.15em] text-charcoal/70 mb-1">Address</p>
+                <p class="text-espresso font-medium leading-relaxed">
+                  42, 12th Main Road, HAL 2nd Stage<br />
+                  Indiranagar, Bengaluru 560038
+                </p>
+              </div>
+
+              <div>
+                <p class="text-xs uppercase tracking-[0.15em] text-charcoal/70 mb-1">Studio Hours</p>
+                <p class="text-espresso">Tuesday – Sunday, 9:30 AM – 7:30 PM</p>
+                <p class="text-sm text-charcoal/80">Closed Mondays</p>
+              </div>
+
+              <div>
+                <p class="text-xs uppercase tracking-[0.15em] text-charcoal/70 mb-1.5">Direct Line</p>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <a href="tel:+916280186396" class="text-espresso font-medium border-b-2 border-marigold/60 hover:border-terracotta hover:text-terracotta transition-colors">
+                    +91 62801 86396
+                  </a>
+                  <a
+                    href="https://wa.me/916280186396"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sage font-semibold border-b-2 border-sage/45 hover:border-terracotta hover:text-terracotta transition-colors"
+                  >
+                    Message on WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle Warm-Toned Studio Photo (3D Offset Arch Frame) -->
+            <div class="pt-3 max-w-sm">
+              <div class="relative">
+                <div class="pointer-events-none absolute -bottom-2.5 -right-2.5 h-full w-full rounded-t-[140px] bg-gradient-to-tr from-sage/25 via-marigold/30 to-blush/35" aria-hidden="true"></div>
+                <div class="arch-3d relative aspect-[16/11] w-full overflow-hidden rounded-t-[140px] border-2 border-cream bg-sand">
+                  <img
+                    src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80"
+                    alt="Calm sunlit treatment studio at Marigold Dental"
+                    class="h-full w-full object-cover warm-studio-photo"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Minimalist Underline-Only Booking Form (Direct WhatsApp Redirect) -->
+          <div class="lg:col-span-7 lg:pl-6">
+            <div class="max-w-xl">
+              <h2 class="font-serif text-2xl sm:text-4xl font-normal text-espresso">
+                Book an unhurried visit
+              </h2>
+              <p class="mt-2.5 text-base text-charcoal">
+                Fill in four quick lines and hit send—you’ll go straight to WhatsApp with your booking note pre-filled for Dr. Meera’s team.
+              </p>
+
+              <!-- Carried over comfort setup pill from index.html Activity 3 (if set) -->
+              <div id="saved-comfort-banner" class="hidden mt-5 rounded-full bg-sand border border-espresso/15 px-4 py-2 text-xs sm:text-sm text-espresso inline-flex items-center gap-2">
+                <span class="inline-block h-2 w-2 rounded-full bg-sage"></span>
+                <span>Attached studio comfort note: <strong id="saved-comfort-text"></strong></span>
+              </div>
+
+              <form
+                id="booking-form"
+                class="mt-10 space-y-8 transition-opacity duration-300"
+                novalidate
+              >
+                <div>
+                  <label for="patient-name" class="block text-xs uppercase tracking-[0.15em] text-charcoal mb-2">
+                    Name
+                  </label>
+                  <input
+                    id="patient-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Your first and last name"
+                    class="underline-input w-full bg-transparent py-3 text-base sm:text-lg text-espresso placeholder:text-charcoal/45"
+                  />
+                </div>
+
+                <div>
+                  <label for="patient-phone" class="block text-xs uppercase tracking-[0.15em] text-charcoal mb-2">
+                    Phone / WhatsApp
+                  </label>
+                  <input
+                    id="patient-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    placeholder="+91 98xxx xxxxx"
+                    class="underline-input w-full bg-transparent py-3 text-base sm:text-lg text-espresso placeholder:text-charcoal/45"
+                  />
+                </div>
+
+                <div>
+                  <label for="patient-concern" class="block text-xs uppercase tracking-[0.15em] text-charcoal mb-2">
+                    What’s bothering you?
+                  </label>
+                  <div class="relative">
+                    <select
+                      id="patient-concern"
+                      name="concern"
+                      required
+                      class="underline-input w-full appearance-none bg-transparent py-3 pr-8 text-base sm:text-lg text-espresso cursor-pointer"
+                    >
+                      <option value="" disabled selected>Select what brings you in</option>
+                      <option value="Routine cleaning & checkup">Routine cleaning &amp; checkup</option>
+                      <option value="Toothache or sensitivity">Toothache or sensitivity</option>
+                      <option value="Chipped tooth or smile refresh">Chipped tooth or smile refresh</option>
+                      <option value="Clear aligners or implants">Clear aligners or dental implants</option>
+                      <option value="Just nervous — let's talk first">Just nervous — let’s talk first</option>
+                    </select>
+                    <svg class="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2 h-4 w-4 text-espresso/70" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                      <path d="M4 6l4 4 4-4" />
+                    </svg>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="preferred-time" class="block text-xs uppercase tracking-[0.15em] text-charcoal mb-2">
+                    Preferred Time
+                  </label>
+                  <input
+                    id="preferred-time"
+                    name="preferred_time"
+                    type="text"
+                    required
+                    placeholder="e.g., Saturday morning around 11 AM"
+                    class="underline-input w-full bg-transparent py-3 text-base sm:text-lg text-espresso placeholder:text-charcoal/45"
+                  />
+                </div>
+
+                <div id="form-error" class="hidden text-sm text-terracotta font-medium" role="alert"></div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-5">
+                  <button
+                    id="submit-btn"
+                    type="submit"
+                    class="btn-3d-emerald inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-3.5 text-base font-medium text-cream"
+                  >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                    <span>Send Booking on WhatsApp</span>
+                  </button>
+                  <span class="text-xs text-charcoal/80">Redirects straight to WhatsApp (+91 62801 86396).</span>
+                </div>
+              </form>
+
+              <!-- Redirect Status Banner -->
+              <div id="form-confirmation" class="form-confirmation hidden mt-8 border-t border-sage/30 pt-6" role="status" aria-live="polite">
+                <p class="font-serif text-2xl text-espresso">
+                  Opening WhatsApp for <span id="confirm-name" class="text-terracotta italic">you</span>...
+                </p>
+                <p class="mt-2 text-sm text-charcoal">
+                  If WhatsApp didn’t open automatically, tap below to send your pre-filled booking message:
+                </p>
+                <a
+                  id="whatsapp-redirect-link"
+                  href="https://wa.me/916280186396"
+                  class="btn-3d-emerald mt-4 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-cream"
+                >
+                  Open WhatsApp Now
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-espresso/15 bg-cream py-10">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 sm:px-8 lg:px-10 text-sm text-charcoal">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-serif text-base text-espresso font-medium">Marigold Dental</span>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <span>Indiranagar, Bengaluru</span>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <a href="tel:+916280186396" class="hover:text-terracotta transition-colors">+91 62801 86396</a>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <span>Tue–Sun, 9:30 AM – 7:30 PM</span>
+      </div>
+      <p class="text-xs text-charcoal/80">&copy; 2026 Marigold Dental Studio. Gentle care only.</p>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/916280186396?text=Hi%20Marigold%20Dental%2C%20I%20have%20a%20quick%20question."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Marigold Dental on WhatsApp"
+    class="btn-3d-emerald fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-medium text-cream"
+  >
+    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>

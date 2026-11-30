@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marigold Dental — Gentle Neighborhood Dental Studio in Indiranagar</title>
+  <meta name="description" content="Actually gentle, pain-free dental care in a calm Indiranagar studio. Play around with our friendly tooth studio activities, then book a gentle visit or chat on WhatsApp." />
+
+  <!-- Google Fonts: Fraunces & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN with sunlit colorful editorial theme tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FCF7F0',
+            sand: '#F5E7D6',
+            espresso: '#1F1815',
+            charcoal: '#5A4F48',
+            terracotta: '#E45B3E',
+            'terracotta-dark': '#C44227',
+            sage: '#1F6E5D',
+            marigold: '#F3A833',
+            blush: '#F49D88',
+            lavender: '#7A6EC2',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-marigold/30 selection:text-espresso overflow-x-hidden">
+
+  <!-- Custom SVG Dental Explorer Cursor (Hidden until mouse enters 110px of mouth) -->
+  <div id="dental-cursor" class="dental-cursor pointer-events-none fixed top-0 left-0 z-[100]" aria-hidden="true">
+    <svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+      <defs>
+        <linearGradient id="explorer-handle" x1="42" y1="46" x2="78" y2="82" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#2D8B76" />
+          <stop offset="50%" stop-color="#1F6E5D" />
+          <stop offset="100%" stop-color="#134A3E" />
+        </linearGradient>
+      </defs>
+      <g transform="rotate(-10 8 8)">
+        <path d="M8 8C5 13 6 19 12 20.5C16.5 21.5 20.5 25 25 29.5" stroke="#3F3B37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M25 29.5L40 44.5" stroke="#6E655F" stroke-width="3.4" stroke-linecap="round" />
+        <path d="M38.5 43L43 47.5" stroke="#F3A833" stroke-width="5.6" stroke-linecap="round" />
+        <path d="M43 47.5L78 82.5" stroke="url(#explorer-handle)" stroke-width="8" stroke-linecap="round" />
+        <path d="M44 46.5L77 79.5" stroke="#8CE0CD" stroke-width="1.8" stroke-linecap="round" opacity="0.65" />
+        <line x1="49" y1="56.5" x2="53.5" y2="52" stroke="#FCF7F0" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+        <line x1="53" y1="60.5" x2="57.5" y2="56" stroke="#FCF7F0" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+        <line x1="57" y1="64.5" x2="61.5" y2="60" stroke="#FCF7F0" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- 1. Multi-Page Header Navigation -->
+  <header id="site-header" class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+      <a href="index.html" class="inline-flex items-center gap-2.5 font-serif text-xl sm:text-2xl font-medium tracking-tight text-espresso hover:text-terracotta transition-colors">
+        <span class="brand-orb inline-block h-3.5 w-3.5 rounded-full" aria-hidden="true"></span>
+        <span>Marigold Dental</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-[15px] font-medium text-charcoal">
+        <a href="index.html" class="nav-link-active" aria-current="page">Studio Play</a>
+        <a href="treatments.html" class="hover:text-terracotta transition-colors">Treatments</a>
+        <a href="dr-meera.html" class="hover:text-sage transition-colors">Dr. Meera</a>
+        <a href="patient-notes.html" class="hover:text-lavender transition-colors">Patient Notes</a>
+        <a href="visit.html" class="hover:text-terracotta transition-colors">Visit Us</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="visit.html" class="btn-3d-coral inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-cream">
+          Book Now
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="btn-3d-soft md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-espresso"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="2.5" y1="5.5" x2="15.5" y2="5.5" />
+            <line x1="2.5" y1="12.5" x2="15.5" y2="12.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-down Menu -->
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-espresso/10 bg-cream px-5 py-4">
+      <div class="flex flex-col gap-3 text-base font-medium text-charcoal">
+        <a href="index.html" class="mobile-nav-link py-1.5 text-terracotta font-semibold" aria-current="page">Studio Play</a>
+        <a href="treatments.html" class="mobile-nav-link py-1.5 hover:text-terracotta">Treatments</a>
+        <a href="dr-meera.html" class="mobile-nav-link py-1.5 hover:text-sage">Dr. Meera</a>
+        <a href="patient-notes.html" class="mobile-nav-link py-1.5 hover:text-lavender">Patient Notes</a>
+        <a href="visit.html" class="mobile-nav-link py-1.5 hover:text-terracotta">Visit Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ACTIVITY 1 (Hero): Interactive 3D-Shaded Nervous Character -->
+    <section id="activity-1" class="relative overflow-hidden pt-6 pb-14 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-24">
+      <div class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-marigold/20 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-12 right-0 h-96 w-96 rounded-full bg-blush/25 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute bottom-10 left-1/3 h-72 w-72 rounded-full bg-lavender/15 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-10">
+          <!-- Left Editorial Column -->
+          <div class="lg:col-span-6">
+            <p class="mb-5 inline-flex items-center gap-2.5 rounded-full bg-marigold/20 border border-marigold/40 px-3.5 py-1 text-xs sm:text-sm uppercase tracking-[0.16em] text-espresso font-medium shadow-[0_3px_0_rgba(243,168,51,0.28)]">
+              <span class="inline-block h-2 w-2 rounded-full bg-terracotta"></span>
+              Activity 01 · Tease Our Nervous Patient
+            </p>
+
+            <h1 class="font-serif text-[2.65rem] leading-[1.06] sm:text-6xl lg:text-[4.15rem] font-normal tracking-[-0.02em] text-espresso">
+              Scared of the dentist? <span class="italic text-terracotta headline-3d">We get it.</span>
+            </h1>
+
+            <p class="mt-6 max-w-lg text-base sm:text-lg leading-relaxed text-charcoal">
+              Actually gentle, pain-free dental care in Indiranagar—no cold lights, no judgment, no rush. Try our three little studio warm-ups below, then book whenever you feel ready.
+            </p>
+
+            <div class="mt-9 flex flex-wrap items-center gap-6">
+              <a href="visit.html" class="btn-3d-coral inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-medium text-cream">
+                Book a Gentle Visit
+              </a>
+              <a
+                href="https://wa.me/916280186396?text=Hi%20Marigold%20Dental%2C%20I%27d%20love%20to%20book%20a%20gentle%20visit."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center gap-2 border-b-2 border-sage/45 pb-0.5 text-base font-medium text-sage hover:border-terracotta hover:text-terracotta transition-colors"
+              >
+                <span>Chat on WhatsApp</span>
+                <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" />
+                </svg>
+              </a>
+            </div>
+
+            <p class="mt-8 text-xs sm:text-sm text-charcoal/85 flex items-center gap-2.5">
+              <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-lavender/20 text-lavender shrink-0">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="8" cy="8" r="5.5" />
+                  <path d="M8 5.4v2.9l1.8 1.1" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span>Hover close to his teeth (or tap on mobile) — fair warning, he’s dramatic.</span>
+            </p>
+          </div>
+
+          <!-- Right Character Column -->
+          <div class="lg:col-span-6 flex flex-col items-center justify-center relative">
+            <div id="character-stage" class="relative w-full max-w-[440px] sm:max-w-[480px] select-none touch-manipulation">
+              <!-- Tactile 3D Speech Bubble -->
+              <div
+                id="speech-bubble"
+                class="speech-bubble pointer-events-none absolute -top-2 right-1 sm:right-4 z-20 max-w-[215px] sm:max-w-[240px]"
+                aria-live="polite"
+              >
+                <div class="relative rounded-[24px] border-2 border-espresso bg-gradient-to-b from-[#FFFDF9] to-[#FBE7D5] px-4 py-2.5 shadow-[0_6px_0_#1F1815,0_14px_24px_-6px_rgba(31,24,21,0.22)]">
+                  <p id="speech-text" class="font-serif text-sm sm:text-[15px] leading-snug text-espresso font-medium">
+                    Wait—I started flossing yesterday!
+                  </p>
+                  <svg class="absolute -bottom-3.5 left-7 h-4 w-6" viewBox="0 0 24 16" fill="none">
+                    <path d="M2 0L8 14L20 0" fill="#FBE7D5" />
+                    <path d="M2 0L8 14L20 0" stroke="#1F1815" stroke-width="2" stroke-linejoin="round" />
+                    <line x1="2.5" y1="0" x2="19.5" y2="0" stroke="#FBE7D5" stroke-width="3" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Editorial 3D Clay-Shaded SVG Character -->
+              <svg
+                id="hero-character"
+                viewBox="0 0 420 430"
+                class="w-full h-auto overflow-visible"
+                role="img"
+                aria-label="Illustrated nervous dental patient whose eyes follow your cursor and cries if a dental tool gets near his teeth"
+              >
+                <defs>
+                  <clipPath id="clip-eye-left">
+                    <ellipse cx="168" cy="184" rx="20" ry="22" />
+                  </clipPath>
+                  <clipPath id="clip-eye-right">
+                    <ellipse cx="252" cy="184" rx="20" ry="22" />
+                  </clipPath>
+                  <clipPath id="clip-mouth-interior">
+                    <path d="M148 258 C168 248, 252 248, 272 258 C275 282, 248 300, 210 300 C172 300, 145 282, 148 258 Z" />
+                  </clipPath>
+                  <radialGradient id="aura-3d" cx="40%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#FFE3BA" />
+                    <stop offset="55%" stop-color="#FAD4BC" />
+                    <stop offset="100%" stop-color="#E7D8F3" />
+                  </radialGradient>
+                  <radialGradient id="skin-3d" cx="38%" cy="30%" r="72%">
+                    <stop offset="0%" stop-color="#FAD6BA" />
+                    <stop offset="58%" stop-color="#F0B992" />
+                    <stop offset="100%" stop-color="#DC9A71" />
+                  </radialGradient>
+                  <linearGradient id="neck-3d" x1="180" y1="300" x2="240" y2="345" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#D9966D" />
+                    <stop offset="55%" stop-color="#E7AA82" />
+                    <stop offset="100%" stop-color="#CF8B62" />
+                  </linearGradient>
+                  <linearGradient id="cardigan-left-3d" x1="90" y1="332" x2="176" y2="408" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F17556" />
+                    <stop offset="100%" stop-color="#CE492E" />
+                  </linearGradient>
+                  <linearGradient id="cardigan-right-3d" x1="244" y1="332" x2="332" y2="408" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F17556" />
+                    <stop offset="100%" stop-color="#CE492E" />
+                  </linearGradient>
+                  <linearGradient id="tee-3d" x1="150" y1="338" x2="270" y2="408" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2D8B76" />
+                    <stop offset="100%" stop-color="#195649" />
+                  </linearGradient>
+                  <radialGradient id="orb-gold-3d" cx="32%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#FFE394" />
+                    <stop offset="55%" stop-color="#F3A833" />
+                    <stop offset="100%" stop-color="#C97714" />
+                  </radialGradient>
+                  <radialGradient id="orb-lavender-3d" cx="32%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#CFC8F7" />
+                    <stop offset="60%" stop-color="#8A7ED2" />
+                    <stop offset="100%" stop-color="#5B4FA8" />
+                  </radialGradient>
+                  <radialGradient id="orb-mint-3d" cx="32%" cy="28%" r="70%">
+                    <stop offset="0%" stop-color="#B9EFE0" />
+                    <stop offset="60%" stop-color="#45A992" />
+                    <stop offset="100%" stop-color="#1F6E5D" />
+                  </radialGradient>
+                  <radialGradient id="sweat-3d" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="55%" stop-color="#BCE7F3" />
+                    <stop offset="100%" stop-color="#76BFD4" />
+                  </radialGradient>
+                  <filter id="soft-3d-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5B3C2B" flood-opacity="0.16" />
+                  </filter>
+                </defs>
+
+                <path
+                  d="M84 268 C67 178, 122 80, 222 74 C330 68, 384 160, 370 262 C358 346, 298 390, 224 390 C148 390, 100 350, 84 268 Z"
+                  fill="#E45B3E"
+                  opacity="0.15"
+                />
+                <path
+                  d="M72 260 C55 170, 110 72, 210 66 C318 60, 372 152, 358 254 C346 338, 286 382, 212 382 C136 382, 88 342, 72 260 Z"
+                  fill="url(#aura-3d)"
+                  filter="url(#soft-3d-shadow)"
+                />
+
+                <g class="float-orb-slow">
+                  <circle cx="348" cy="112" r="17" fill="url(#orb-gold-3d)" filter="url(#soft-3d-shadow)" />
+                  <ellipse cx="342" cy="105" rx="5" ry="3" transform="rotate(-25 342 105)" fill="#FFFFFF" opacity="0.65" />
+                </g>
+                <g class="float-orb-reverse">
+                  <circle cx="64" cy="144" r="13" fill="url(#orb-lavender-3d)" filter="url(#soft-3d-shadow)" />
+                  <ellipse cx="59" cy="139" rx="4" ry="2.4" transform="rotate(-25 59 139)" fill="#FFFFFF" opacity="0.6" />
+                </g>
+                <g class="float-orb-slow">
+                  <circle cx="364" cy="306" r="11" fill="url(#orb-mint-3d)" filter="url(#soft-3d-shadow)" />
+                  <ellipse cx="360" cy="302" rx="3.2" ry="2" transform="rotate(-25 360 302)" fill="#FFFFFF" opacity="0.6" />
+                </g>
+
+                <g stroke="#1F6E5D" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7">
+                  <path d="M62 315 Q56 260 72 215" />
+                  <path d="M63 275 Q44 264 42 250 Q58 254 63 275 Z" fill="#45A992" fill-opacity="0.3" />
+                  <path d="M64 246 Q82 234 86 220 Q68 225 64 246 Z" fill="#F3A833" fill-opacity="0.35" />
+                </g>
+
+                <g id="char-body" filter="url(#soft-3d-shadow)">
+                  <path d="M180 300 L180 345 L240 345 L240 300 Z" fill="url(#neck-3d)" stroke="#1F1815" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M182 312 Q210 326 238 312" fill="none" stroke="#1F1815" stroke-width="1.8" opacity="0.24" />
+                  <path d="M150 338 Q210 362 270 338 L286 408 L134 408 Z" fill="url(#tee-3d)" stroke="#1F1815" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M84 408 C88 358, 126 336, 165 332 L182 408 Z" fill="url(#cardigan-left-3d)" stroke="#1F1815" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M336 408 C332 358, 294 336, 255 332 L238 408 Z" fill="url(#cardigan-right-3d)" stroke="#1F1815" stroke-width="2.6" stroke-linejoin="round" />
+                  <path d="M96 402 C100 364, 130 344, 160 339" fill="none" stroke="#FFAE98" stroke-width="2.4" stroke-linecap="round" opacity="0.55" />
+                  <circle cx="140" cy="378" r="7.5" fill="url(#orb-gold-3d)" stroke="#1F1815" stroke-width="1.6" />
+                  <circle cx="140" cy="378" r="2.2" fill="#1F1815" />
+                </g>
+
+                <g id="char-head" filter="url(#soft-3d-shadow)">
+                  <path
+                    d="M112 178 C104 114, 152 62, 212 64 C274 66, 316 116, 308 180 C306 196, 296 206, 292 200 L128 200 C122 204, 114 192, 112 178 Z"
+                    fill="#2A201D"
+                    stroke="#1F1815"
+                    stroke-width="2.6"
+                  />
+                  <g id="char-ears">
+                    <path d="M122 184 C105 182, 102 214, 121 218" fill="#E3A47C" stroke="#1F1815" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M117 195 Q113 202 118 208" fill="none" stroke="#1F1815" stroke-width="1.8" stroke-linecap="round" />
+                    <path d="M298 184 C315 182, 318 214, 299 218" fill="#E3A47C" stroke="#1F1815" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M303 195 Q307 202 302 208" fill="none" stroke="#1F1815" stroke-width="1.8" stroke-linecap="round" />
+                  </g>
+                  <path
+                    d="M122 176 C122 114, 156 90, 210 90 C264 90, 298 114, 298 176 C298 258, 266 318, 210 318 C154 318, 122 258, 122 176 Z"
+                    fill="url(#skin-3d)"
+                    stroke="#1F1815"
+                    stroke-width="2.8"
+                  />
+                  <path
+                    d="M122 172 C126 128, 156 108, 194 114 C216 118, 224 102, 248 106 C276 110, 292 134, 297 166 C288 142, 268 124, 238 126 C214 128, 198 140, 174 134 C148 128, 134 146, 122 172 Z"
+                    fill="#2A201D"
+                    stroke="#1F1815"
+                    stroke-width="2.4"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M158 102 Q186 92 216 98" fill="none" stroke="#5B4842" stroke-width="3.2" stroke-linecap="round" opacity="0.6" />
+                  <path d="M202 89 C198 72, 218 68, 228 78" fill="none" stroke="#1F1815" stroke-width="2.6" stroke-linecap="round" />
+
+                  <g id="char-cheeks">
+                    <ellipse cx="152" cy="228" rx="17" ry="10.5" fill="#E45B3E" opacity="0.34" />
+                    <ellipse cx="268" cy="228" rx="17" ry="10.5" fill="#E45B3E" opacity="0.34" />
+                  </g>
+
+                  <g id="char-sweat" class="sweat-drop">
+                    <path
+                      d="M279 138 C279 138, 289 152, 289 159 C289 164.5, 284.5 168.5, 279 168.5 C273.5 168.5, 269 164.5, 269 159 C269 152, 279 138, 279 138 Z"
+                      fill="url(#sweat-3d)"
+                      stroke="#1F1815"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+                    <path d="M275.5 156 C275 159 276 162 278 163.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                  </g>
+
+                  <g id="char-eyebrows">
+                    <g id="brow-left">
+                      <path d="M147 154 Q166 146 187 152" fill="none" stroke="#1F1815" stroke-width="4.2" stroke-linecap="round" />
+                    </g>
+                    <g id="brow-right">
+                      <path d="M233 152 Q254 146 273 154" fill="none" stroke="#1F1815" stroke-width="4.2" stroke-linecap="round" />
+                    </g>
+                  </g>
+
+                  <g id="char-eyes">
+                    <ellipse cx="168" cy="184" rx="20" ry="22" fill="#FFFDF9" stroke="#1F1815" stroke-width="2.6" />
+                    <g clip-path="url(#clip-eye-left)">
+                      <g id="pupil-left">
+                        <circle cx="168" cy="184" r="9.2" fill="#1F1815" />
+                        <circle cx="171.5" cy="180" r="3.2" fill="#FFFDF9" />
+                      </g>
+                    </g>
+
+                    <ellipse cx="252" cy="184" rx="20" ry="22" fill="#FFFDF9" stroke="#1F1815" stroke-width="2.6" />
+                    <g clip-path="url(#clip-eye-right)">
+                      <g id="pupil-right">
+                        <circle cx="252" cy="184" r="9.2" fill="#1F1815" />
+                        <circle cx="255.5" cy="180" r="3.2" fill="#FFFDF9" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <g id="char-tears" aria-hidden="true">
+                    <g id="tear-stream-left">
+                      <path class="tear-well" d="M150 202 Q168 210 185 202" fill="none" stroke="#9EE0F2" stroke-width="4.4" stroke-linecap="round" />
+                      <path class="tear-ribbon" d="M156 205 C152 228, 150 250, 154 272" fill="none" stroke="#B6E9F7" stroke-width="7" stroke-linecap="round" opacity="0.9" />
+                      <path class="tear-drop tear-drop-1" d="M155 212 C155 212, 161 223, 161 228 C161 231.5, 158.3 234, 155 234 C151.7 234, 149 231.5, 149 228 C149 223, 155 212, 155 212 Z" fill="url(#sweat-3d)" stroke="#1F6E5D" stroke-width="1.3" />
+                      <path class="tear-drop tear-drop-2" d="M153 236 C153 236, 158.5 246, 158.5 250.5 C158.5 253.5, 156 256, 153 256 C150 256, 147.5 253.5, 147.5 250.5 C147.5 246, 153 236, 153 236 Z" fill="#FFFFFF" stroke="#1F6E5D" stroke-width="1.2" />
+                    </g>
+                    <g id="tear-stream-right">
+                      <path class="tear-well" d="M235 202 Q252 210 270 202" fill="none" stroke="#9EE0F2" stroke-width="4.4" stroke-linecap="round" />
+                      <path class="tear-ribbon" d="M264 205 C268 228, 270 250, 266 272" fill="none" stroke="#B6E9F7" stroke-width="7" stroke-linecap="round" opacity="0.9" />
+                      <path class="tear-drop tear-drop-1" d="M265 212 C265 212, 271 223, 271 228 C271 231.5, 268.3 234, 265 234 C261.7 234, 259 231.5, 259 228 C259 223, 265 212, 265 212 Z" fill="url(#sweat-3d)" stroke="#1F6E5D" stroke-width="1.3" />
+                      <path class="tear-drop tear-drop-2" d="M267 236 C267 236, 272.5 246, 272.5 250.5 C272.5 253.5, 270 256, 267 256 C264 256, 261.5 253.5, 261.5 250.5 C261.5 246, 267 236, 267 236 Z" fill="#FFFFFF" stroke="#1F6E5D" stroke-width="1.2" />
+                    </g>
+                  </g>
+
+                  <path d="M214 196 C218 210, 224 218, 219 226 C215 231, 206 230, 203 226" fill="none" stroke="#C9865D" stroke-width="3" stroke-linecap="round" opacity="0.45" />
+                  <path d="M212 194 C216 208, 222 216, 217 224 C213 229, 204 228, 201 224" fill="none" stroke="#1F1815" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <g id="char-mouth-group">
+                    <path d="M141 255 Q138 263 142 271" fill="none" stroke="#1F1815" stroke-width="2" stroke-linecap="round" />
+                    <path d="M279 255 Q282 263 278 271" fill="none" stroke="#1F1815" stroke-width="2" stroke-linecap="round" />
+                    <path
+                      d="M148 258 C168 248, 252 248, 272 258 C275 282, 248 300, 210 300 C172 300, 145 282, 148 258 Z"
+                      fill="#4B2120"
+                    />
+                    <g clip-path="url(#clip-mouth-interior)">
+                      <path d="M146 246 H274 V261 Q242 256 210 258 Q178 256 146 261 Z" fill="#DC7A70" />
+                      <rect x="149" y="254" width="19" height="22" rx="4" fill="#F5EFE2" stroke="#1F1815" stroke-width="1.9" />
+                      <circle cx="157" cy="264" r="2.8" fill="#3B231E" />
+                      <rect x="167" y="253" width="18" height="22" rx="4" fill="#FAF6EE" stroke="#1F1815" stroke-width="1.9" />
+                      <g transform="rotate(9 193 264)">
+                        <rect x="184" y="253" width="18" height="23" rx="4" fill="#F0CD72" stroke="#1F1815" stroke-width="1.9" />
+                      </g>
+                      <rect x="201" y="252" width="19" height="24" rx="4" fill="#FCF9F2" stroke="#1F1815" stroke-width="1.9" />
+                      <path
+                        d="M220 252 H238 A3 3 0 0 1 241 255 V269 L235 271 L233 276 H223 A3 3 0 0 1 220 273 Z"
+                        fill="#FAF6EE"
+                        stroke="#1F1815"
+                        stroke-width="1.9"
+                        stroke-linejoin="round"
+                      />
+                      <rect x="240" y="253" width="17" height="22" rx="4" fill="#F4EAD2" stroke="#1F1815" stroke-width="1.9" />
+                      <rect x="256" y="254" width="17" height="22" rx="4" fill="#FAF6EE" stroke="#1F1815" stroke-width="1.9" />
+                      <rect x="155" y="281" width="18" height="20" rx="4" fill="#F5EFE2" stroke="#1F1815" stroke-width="1.8" />
+                      <rect x="172" y="282" width="18" height="20" rx="4" fill="#FBF8F1" stroke="#1F1815" stroke-width="1.8" />
+                      <rect x="189" y="281" width="19" height="20" rx="4" fill="#EFE2BD" stroke="#1F1815" stroke-width="1.8" />
+                      <rect x="207" y="282" width="18" height="20" rx="4" fill="#FBF8F1" stroke="#1F1815" stroke-width="1.8" />
+                      <g transform="rotate(-7 234 291)">
+                        <rect x="225" y="281" width="18" height="20" rx="4" fill="#FAF6EE" stroke="#1F1815" stroke-width="1.8" />
+                      </g>
+                      <rect x="242" y="281" width="19" height="20" rx="4" fill="#F5EFE2" stroke="#1F1815" stroke-width="1.8" />
+                    </g>
+                    <path
+                      d="M148 258 C168 248, 252 248, 272 258 C275 282, 248 300, 210 300 C172 300, 145 282, 148 258 Z"
+                      fill="none"
+                      stroke="#1F1815"
+                      stroke-width="2.6"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layered 3D Ribbon Wavy Transition into Sand -->
+      <div class="wave-divider relative -mb-px mt-8 w-full overflow-hidden leading-none" aria-hidden="true">
+        <svg viewBox="0 0 1440 82" preserveAspectRatio="none" class="block h-12 sm:h-20 w-full">
+          <path d="M0,26 C260,68 540,4 790,34 C1040,64 1260,10 1440,32 L1440,82 L0,82 Z" fill="#F3A833" fill-opacity="0.32" />
+          <path d="M0,42 C240,80 480,10 720,44 C960,78 1200,18 1440,48 L1440,82 L0,82 Z" fill="#F5E7D6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ACTIVITY 2: Gentle Polish Mini-Game -->
+    <section id="activity-2" class="bg-sand py-14 sm:py-22 lg:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div id="polish-activity" class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <!-- Left Interactive 3D Tooth Stage -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div class="relative w-full max-w-[390px]">
+              <svg viewBox="0 0 360 360" class="w-full h-auto overflow-visible select-none" role="img" aria-label="Interactive 3D tooth with three spots you can tap to polish clean">
+                <defs>
+                  <radialGradient id="tooth-backdrop" cx="42%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#FCF7F0" />
+                    <stop offset="100%" stop-color="#E7D8F3" />
+                  </radialGradient>
+                  <radialGradient id="tooth-body-3d" cx="35%" cy="28%" r="74%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="55%" stop-color="#FCF6EC" />
+                    <stop offset="100%" stop-color="#E8D7C3" />
+                  </radialGradient>
+                  <filter id="tooth-3d-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#5B3C2B" flood-opacity="0.18" />
+                  </filter>
+                </defs>
+
+                <!-- Organic pastel backdrop blob -->
+                <path d="M46 196 C32 108, 100 36, 184 40 C272 44, 326 112, 314 198 C304 274, 248 318, 178 318 C108 318, 60 274, 46 196 Z" fill="url(#tooth-backdrop)" />
+
+                <!-- Happy 3D Molar Tooth -->
+                <g filter="url(#tooth-3d-shadow)">
+                  <path
+                    d="M116 98 C134 78, 162 94, 180 94 C198 94, 226 78, 244 98 C272 128, 266 192, 248 232 C238 254, 232 288, 214 290 C196 292, 192 252, 180 252 C168 252, 164 292, 146 290 C128 288, 122 254, 112 232 C94 192, 88 128, 116 98 Z"
+                    fill="url(#tooth-body-3d)"
+                    stroke="#1F1815"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Enamel glossy highlight -->
+                  <path d="M122 114 C112 134, 112 162, 118 184" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                  <!-- Cute minimal smiling face on tooth -->
+                  <circle cx="154" cy="176" r="4.5" fill="#1F1815" />
+                  <circle cx="206" cy="176" r="4.5" fill="#1F1815" />
+                  <ellipse cx="141" cy="188" rx="9" ry="5" fill="#F49D88" opacity="0.55" />
+                  <ellipse cx="219" cy="188" rx="9" ry="5" fill="#F49D88" opacity="0.55" />
+                  <path d="M167 190 Q180 204 193 190" fill="none" stroke="#1F1815" stroke-width="2.8" stroke-linecap="round" />
+                </g>
+
+                <!-- Interactive Clickable Spots (3 trouble spots to polish clean) -->
+                <g class="polish-spot" data-spot="stain" role="button" tabindex="0" aria-label="Polish chai stain spot">
+                  <circle cx="136" cy="134" r="17" fill="#D58D3B" fill-opacity="0.85" stroke="#1F1815" stroke-width="2" />
+                  <circle cx="132" cy="130" r="4" fill="#FFE6B3" opacity="0.8" />
+                </g>
+
+                <g class="polish-spot" data-spot="crumb" role="button" tabindex="0" aria-label="Polish sugar crumb spot">
+                  <rect x="208" y="122" width="22" height="22" rx="7" transform="rotate(14 219 133)" fill="#E45B3E" stroke="#1F1815" stroke-width="2" />
+                  <circle cx="215" cy="129" r="3" fill="#FFD3C7" />
+                </g>
+
+                <g class="polish-spot" data-spot="plaque" role="button" tabindex="0" aria-label="Polish tiny plaque spot">
+                  <ellipse cx="182" cy="222" rx="18" ry="11" fill="#8B7E68" fill-opacity="0.82" stroke="#1F1815" stroke-width="2" />
+                </g>
+
+                <!-- Sparkles revealed once all 3 spots are polished -->
+                <g class="tooth-sparkle" aria-hidden="true">
+                  <path d="M84 108 L89 122 L103 127 L89 132 L84 146 L79 132 L65 127 L79 122 Z" fill="#F3A833" stroke="#1F1815" stroke-width="1.5" />
+                </g>
+                <g class="tooth-sparkle" aria-hidden="true">
+                  <path d="M276 92 L280 104 L292 108 L280 112 L276 124 L272 112 L260 108 L272 104 Z" fill="#1F6E5D" stroke="#1F1815" stroke-width="1.5" />
+                </g>
+                <g class="tooth-sparkle" aria-hidden="true">
+                  <path d="M268 230 L271 239 L280 242 L271 245 L268 254 L265 245 L256 242 L265 239 Z" fill="#7A6EC2" stroke="#1F1815" stroke-width="1.4" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Activity Copy & Live Status -->
+          <div class="lg:col-span-6">
+            <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-cream border border-espresso/15 px-3.5 py-1 text-xs uppercase tracking-[0.16em] text-sage font-semibold shadow-[0_3px_0_rgba(31,24,21,0.1)]">
+              Activity 02 · Warm-Water Polish
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-espresso leading-[1.1]">
+              Tap the three spots to see how gentle a cleaning feels.
+            </h2>
+            <p id="polish-note" class="mt-5 text-base sm:text-lg leading-relaxed text-charcoal max-w-xl" aria-live="polite">
+              Tap any of the 3 spots on our 3D tooth to see how gentle warm-water mist handles them.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-5 border-t border-espresso/15 pt-6">
+              <span id="polish-count" class="inline-flex items-center rounded-full bg-marigold/25 border border-marigold/50 px-4 py-1.5 text-sm font-semibold text-espresso">
+                0 of 3 gently polished
+              </span>
+              <button
+                id="polish-reset"
+                type="button"
+                class="hidden border-b-2 border-terracotta/60 pb-0.5 text-sm font-medium text-terracotta hover:text-espresso transition-colors"
+              >
+                Dirty it up again
+              </button>
+              <a href="treatments.html" class="text-sm font-medium text-sage border-b border-sage/40 hover:border-terracotta hover:text-terracotta transition-colors">
+                See all gentle treatments &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layered 3D Ribbon Wavy Transition from Sand to Cream -->
+    <div class="w-full overflow-hidden leading-none bg-sand -mb-px" aria-hidden="true">
+      <svg viewBox="0 0 1440 82" preserveAspectRatio="none" class="block h-12 sm:h-20 w-full">
+        <path d="M0,22 C320,66 640,0 950,36 C1180,62 1340,16 1440,26 L1440,82 L0,82 Z" fill="#F49D88" fill-opacity="0.34" />
+        <path d="M0,36 C300,80 600,14 900,50 C1150,78 1320,32 1440,42 L1440,82 L0,82 Z" fill="#FCF7F0" />
+      </svg>
+    </div>
+
+    <!-- ACTIVITY 3: Honest Dental Anxiety Check-In & Comfort Setup -->
+    <section id="activity-3" class="bg-cream py-16 sm:py-24 lg:py-26">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+          <!-- Left: Anxiety Slider -->
+          <div class="lg:col-span-6 space-y-6">
+            <p class="inline-flex items-center gap-2 rounded-full bg-lavender/15 border border-lavender/35 px-3.5 py-1 text-xs uppercase tracking-[0.16em] text-lavender font-semibold">
+              Activity 03 · Honest Check-In
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal tracking-tight text-espresso leading-[1.1]">
+              How nervous are you feeling today?
+            </h2>
+            <p class="text-base text-charcoal leading-relaxed max-w-lg">
+              Slide to your honest level and pick what helps you relax. We’ll attach your comfort notes right into your WhatsApp booking.
+            </p>
+
+            <div class="pt-4 max-w-lg space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <label for="anxiety-slider" class="text-xs uppercase tracking-[0.15em] text-charcoal font-medium">
+                  Nervousness Dial
+                </label>
+                <span id="anxiety-score-label" class="inline-flex items-center rounded-full bg-sand border border-espresso/15 px-3.5 py-1 text-sm font-semibold text-espresso">
+                  6/10 · Butterflies
+                </span>
+              </div>
+
+              <input
+                id="anxiety-slider"
+                type="range"
+                min="1"
+                max="10"
+                value="6"
+                class="anxiety-slider w-full"
+              />
+
+              <div class="flex justify-between text-xs text-charcoal/75">
+                <span>1 · Totally chill</span>
+                <span>5 · A bit tense</span>
+                <span>10 · Sweaty palms</span>
+              </div>
+
+              <p id="anxiety-message" class="pt-3 border-t border-espresso/15 font-serif text-lg sm:text-xl text-espresso leading-snug" aria-live="polite">
+                Totally normal. Dr. Meera walks you through every sound first and pauses whenever you raise a hand.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: 3D Comfort Pills + Direct Book & WhatsApp Carry-Over -->
+          <div class="lg:col-span-6 space-y-6 lg:pt-8">
+            <p class="text-xs uppercase tracking-[0.16em] text-sage font-semibold">
+              Build your calm chair setup
+            </p>
+            <div class="flex flex-wrap gap-3.5" role="group" aria-label="Select studio comfort preferences">
+              <button type="button" class="comfort-pill is-selected rounded-full px-5 py-2.5 text-sm font-medium text-espresso" data-comfort="Warm Water Rinse" aria-pressed="true">
+                Warm Water Rinse
+              </button>
+              <button type="button" class="comfort-pill rounded-full px-5 py-2.5 text-sm font-medium text-espresso" data-comfort="Cardamom Tea" aria-pressed="false">
+                Cardamom Tea
+              </button>
+              <button type="button" class="comfort-pill rounded-full px-5 py-2.5 text-sm font-medium text-espresso" data-comfort="Podcast Headphones" aria-pressed="false">
+                Podcast Headphones
+              </button>
+              <button type="button" class="comfort-pill rounded-full px-5 py-2.5 text-sm font-medium text-espresso" data-comfort="Hand-Raise Pause Signal" aria-pressed="false">
+                Hand-Raise Pause Signal
+              </button>
+              <button type="button" class="comfort-pill rounded-full px-5 py-2.5 text-sm font-medium text-espresso" data-comfort="Just Talk First (No Tools)" aria-pressed="false">
+                Just Talk First (No Tools)
+              </button>
+            </div>
+
+            <div class="pt-4 border-t border-espresso/15 text-sm text-charcoal">
+              <span class="uppercase tracking-[0.14em] text-xs text-charcoal/75 block mb-1">Your saved studio note:</span>
+              <span id="comfort-summary" class="font-medium text-espresso text-base">Warm Water Rinse</span>
+            </div>
+
+            <div class="pt-4 flex flex-wrap items-center gap-5">
+              <a href="visit.html" class="btn-3d-coral inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-medium text-cream">
+                Book a Gentle Visit
+              </a>
+              <a
+                id="comfort-whatsapp-btn"
+                href="https://wa.me/916280186396?text=Hi%20Marigold%20Dental%21%20Can%20we%20plan%20a%20gentle%20visit%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-3d-emerald inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-base font-medium text-cream"
+              >
+                <span>Send Setup on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layered 3D Ribbon Wavy Transition into Closing CTA Band -->
+    <div class="w-full overflow-hidden leading-none bg-cream -mb-px" aria-hidden="true">
+      <svg viewBox="0 0 1440 82" preserveAspectRatio="none" class="block h-12 sm:h-20 w-full">
+        <path d="M0,32 C280,-2 580,60 920,20 C1180,-10 1320,38 1440,24 L1440,82 L0,82 Z" fill="#F3A833" fill-opacity="0.24" />
+        <path d="M0,48 C280,12 580,76 920,34 C1180,4 1320,52 1440,38 L1440,82 L0,82 Z" fill="#F5E7D6" />
+      </svg>
+    </div>
+
+    <!-- Clean Editorial Page Switcher / Closing Book & WhatsApp Band -->
+    <section class="bg-sand py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        <div class="max-w-xl">
+          <p class="text-xs uppercase tracking-[0.18em] text-sage font-semibold mb-2">
+            Explore the Studio
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-normal">
+            Want the transparent menu or Dr. Meera’s story first?
+          </h2>
+          <div class="mt-5 flex flex-wrap gap-x-7 gap-y-3 text-base font-medium">
+            <a href="treatments.html" class="text-espresso border-b-2 border-terracotta/50 hover:text-terracotta transition-colors">Explore Treatments &rarr;</a>
+            <a href="dr-meera.html" class="text-espresso border-b-2 border-sage/50 hover:text-sage transition-colors">Meet Dr. Meera &rarr;</a>
+            <a href="patient-notes.html" class="text-espresso border-b-2 border-lavender/50 hover:text-lavender transition-colors">Read Patient Notes &rarr;</a>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <a href="visit.html" class="btn-3d-coral inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-medium text-cream">
+            Book a Gentle Visit
+          </a>
+          <a
+            href="https://wa.me/916280186396?text=Hi%20Marigold%20Dental%2C%20I%27d%20like%20to%20book%20a%20visit."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-3d-soft inline-flex items-center justify-center rounded-full px-6 py-3.5 text-base font-medium text-espresso"
+          >
+            WhatsApp +91 62801 86396
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Editorial Footer -->
+  <footer class="border-t border-espresso/15 bg-cream py-10">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 sm:px-8 lg:px-10 text-sm text-charcoal">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-serif text-base text-espresso font-medium">Marigold Dental</span>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <span>Indiranagar, Bengaluru</span>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <a href="tel:+916280186396" class="hover:text-terracotta transition-colors">+91 62801 86396</a>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <span>Tue–Sun, 9:30 AM – 7:30 PM</span>
+      </div>
+      <p class="text-xs text-charcoal/80">&copy; 2026 Marigold Dental Studio. Gentle care only.</p>
+    </div>
+  </footer>
+
+  <!-- Subtle Floating 3D WhatsApp Pill (Bottom-Right) -->
+  <a
+    href="https://wa.me/916280186396?text=Hi%20Marigold%20Dental%2C%20I%20have%20a%20quick%20question."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Marigold Dental on WhatsApp"
+    class="btn-3d-emerald fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-medium text-cream"
+  >
+    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>

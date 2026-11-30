@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Treatments &amp; Pricing — Marigold Dental</title>
+  <meta name="description" content="Transparent dental care pricing and gentle treatments at Marigold Dental in Indiranagar, Bengaluru." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FCF7F0',
+            sand: '#F5E7D6',
+            espresso: '#1F1815',
+            charcoal: '#5A4F48',
+            terracotta: '#E45B3E',
+            'terracotta-dark': '#C44227',
+            sage: '#1F6E5D',
+            marigold: '#F3A833',
+            blush: '#F49D88',
+            lavender: '#7A6EC2',
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-espresso font-sans antialiased selection:bg-marigold/30 selection:text-espresso overflow-x-hidden">
+
+  <!-- Multi-Page Header -->
+  <header id="site-header" class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-espresso/10">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8 lg:px-10">
+      <a href="index.html" class="inline-flex items-center gap-2.5 font-serif text-xl sm:text-2xl font-medium tracking-tight text-espresso hover:text-terracotta transition-colors">
+        <span class="brand-orb inline-block h-3.5 w-3.5 rounded-full" aria-hidden="true"></span>
+        <span>Marigold Dental</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-[15px] font-medium text-charcoal">
+        <a href="index.html" class="hover:text-terracotta transition-colors">Studio Play</a>
+        <a href="treatments.html" class="nav-link-active" aria-current="page">Treatments</a>
+        <a href="dr-meera.html" class="hover:text-sage transition-colors">Dr. Meera</a>
+        <a href="patient-notes.html" class="hover:text-lavender transition-colors">Patient Notes</a>
+        <a href="visit.html" class="hover:text-terracotta transition-colors">Visit Us</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="visit.html" class="btn-3d-coral inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-cream">
+          Book Now
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="btn-3d-soft md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full text-espresso"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="2.5" y1="5.5" x2="15.5" y2="5.5" />
+            <line x1="2.5" y1="12.5" x2="15.5" y2="12.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-espresso/10 bg-cream px-5 py-4">
+      <div class="flex flex-col gap-3 text-base font-medium text-charcoal">
+        <a href="index.html" class="mobile-nav-link py-1.5 hover:text-terracotta">Studio Play</a>
+        <a href="treatments.html" class="mobile-nav-link py-1.5 text-terracotta font-semibold" aria-current="page">Treatments</a>
+        <a href="dr-meera.html" class="mobile-nav-link py-1.5 hover:text-sage">Dr. Meera</a>
+        <a href="patient-notes.html" class="mobile-nav-link py-1.5 hover:text-lavender">Patient Notes</a>
+        <a href="visit.html" class="mobile-nav-link py-1.5 hover:text-terracotta">Visit Us</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Editorial Page Intro -->
+    <section class="relative overflow-hidden pt-12 pb-12 sm:pt-16 sm:pb-16">
+      <div class="pointer-events-none absolute -top-20 right-10 h-72 w-72 rounded-full bg-marigold/20 blur-3xl" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <p class="text-xs sm:text-sm uppercase tracking-[0.18em] text-sage font-semibold mb-3">
+          Gentle Care Menu
+        </p>
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-7">
+            <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-espresso leading-[1.08]">
+              Thoughtful dentistry, <span class="italic text-terracotta headline-3d">explained like a human.</span>
+            </h1>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-base sm:text-lg text-charcoal leading-relaxed">
+              Every procedure starts with numbing gel before anything else, clear pricing before we begin, and a pause signal whenever you want one.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layered Wavy Transition -->
+    <div class="w-full overflow-hidden leading-none bg-cream -mb-px" aria-hidden="true">
+      <svg viewBox="0 0 1440 82" preserveAspectRatio="none" class="block h-12 sm:h-20 w-full">
+        <path d="M0,26 C260,68 540,4 790,34 C1040,64 1260,10 1440,32 L1440,82 L0,82 Z" fill="#F3A833" fill-opacity="0.32" />
+        <path d="M0,42 C240,80 480,10 720,44 C960,78 1200,18 1440,48 L1440,82 L0,82 Z" fill="#F5E7D6" />
+      </svg>
+    </div>
+
+    <!-- Hairline Expandable Treatments List -->
+    <section id="treatments" class="bg-sand pt-10 pb-20 sm:pt-14 sm:pb-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div id="treatments-list" class="border-t border-espresso/20">
+          <!-- Row 01 -->
+          <div class="treatment-row group border-b border-espresso/20 transition-colors" data-treatment>
+            <button type="button" class="flex w-full items-center justify-between gap-4 py-6 sm:py-7 text-left focus:outline-none" aria-expanded="false">
+              <div class="flex items-center gap-4 sm:gap-8">
+                <span class="num-pebble pebble-coral font-serif text-sm sm:text-base font-semibold tabular-nums">01</span>
+                <span class="font-serif text-2xl sm:text-[2rem] text-espresso group-hover:text-terracotta transition-colors">
+                  Painless Root Canals
+                </span>
+              </div>
+              <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                <span class="hidden sm:inline text-sm font-medium text-sage">From ₹4,500</span>
+                <span class="treatment-plus inline-flex h-9 w-9 items-center justify-center rounded-full text-espresso">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="7" y1="2" x2="7" y2="12" class="plus-vert transition-opacity duration-200" />
+                    <line x1="2" y1="7" x2="12" y2="7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="treatment-panel">
+              <div class="treatment-panel-inner">
+                <div class="pb-7 pl-12 sm:pl-[4.75rem] pr-4 sm:pr-16 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3">
+                  <p class="max-w-2xl text-base leading-relaxed text-charcoal">
+                    Single-sitting rotary endodontics under soothing topical numbing and quiet magnification—so you feel gentle pressure, never sharp pain. Most patients listen to a podcast the whole way through.
+                  </p>
+                  <span class="text-sm font-semibold text-terracotta shrink-0">Starting from ₹4,500</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 02 -->
+          <div class="treatment-row group border-b border-espresso/20 transition-colors" data-treatment>
+            <button type="button" class="flex w-full items-center justify-between gap-4 py-6 sm:py-7 text-left focus:outline-none" aria-expanded="false">
+              <div class="flex items-center gap-4 sm:gap-8">
+                <span class="num-pebble pebble-marigold font-serif text-sm sm:text-base font-semibold tabular-nums">02</span>
+                <span class="font-serif text-2xl sm:text-[2rem] text-espresso group-hover:text-terracotta transition-colors">
+                  Clear Aligners
+                </span>
+              </div>
+              <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                <span class="hidden sm:inline text-sm font-medium text-sage">From ₹38,000</span>
+                <span class="treatment-plus inline-flex h-9 w-9 items-center justify-center rounded-full text-espresso">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="7" y1="2" x2="7" y2="12" class="plus-vert transition-opacity duration-200" />
+                    <line x1="2" y1="7" x2="12" y2="7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="treatment-panel">
+              <div class="treatment-panel-inner">
+                <div class="pb-7 pl-12 sm:pl-[4.75rem] pr-4 sm:pr-16 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3">
+                  <p class="max-w-2xl text-base leading-relaxed text-charcoal">
+                    3D optical scans replace messy putty molds, giving you invisible, removable trays mapped to your real facial proportions. Zero metal brackets and quick 6-week check-ins.
+                  </p>
+                  <span class="text-sm font-semibold text-terracotta shrink-0">Starting from ₹38,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 03 -->
+          <div class="treatment-row group border-b border-espresso/20 transition-colors" data-treatment>
+            <button type="button" class="flex w-full items-center justify-between gap-4 py-6 sm:py-7 text-left focus:outline-none" aria-expanded="false">
+              <div class="flex items-center gap-4 sm:gap-8">
+                <span class="num-pebble pebble-emerald font-serif text-sm sm:text-base font-semibold tabular-nums">03</span>
+                <span class="font-serif text-2xl sm:text-[2rem] text-espresso group-hover:text-terracotta transition-colors">
+                  Whitening &amp; Smile Design
+                </span>
+              </div>
+              <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                <span class="hidden sm:inline text-sm font-medium text-sage">From ₹6,000</span>
+                <span class="treatment-plus inline-flex h-9 w-9 items-center justify-center rounded-full text-espresso">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="7" y1="2" x2="7" y2="12" class="plus-vert transition-opacity duration-200" />
+                    <line x1="2" y1="7" x2="12" y2="7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="treatment-panel">
+              <div class="treatment-panel-inner">
+                <div class="pb-7 pl-12 sm:pl-[4.75rem] pr-4 sm:pr-16 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3">
+                  <p class="max-w-2xl text-base leading-relaxed text-charcoal">
+                    Sensitivity-safe enamel brightening and feather-light composite bonding for chipped edges—crafted to look naturally healthy, never artificially chalk-white.
+                  </p>
+                  <span class="text-sm font-semibold text-terracotta shrink-0">Starting from ₹6,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 04 -->
+          <div class="treatment-row group border-b border-espresso/20 transition-colors" data-treatment>
+            <button type="button" class="flex w-full items-center justify-between gap-4 py-6 sm:py-7 text-left focus:outline-none" aria-expanded="false">
+              <div class="flex items-center gap-4 sm:gap-8">
+                <span class="num-pebble pebble-lavender font-serif text-sm sm:text-base font-semibold tabular-nums">04</span>
+                <span class="font-serif text-2xl sm:text-[2rem] text-espresso group-hover:text-terracotta transition-colors">
+                  Dental Implants
+                </span>
+              </div>
+              <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                <span class="hidden sm:inline text-sm font-medium text-sage">From ₹22,000</span>
+                <span class="treatment-plus inline-flex h-9 w-9 items-center justify-center rounded-full text-espresso">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="7" y1="2" x2="7" y2="12" class="plus-vert transition-opacity duration-200" />
+                    <line x1="2" y1="7" x2="12" y2="7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="treatment-panel">
+              <div class="treatment-panel-inner">
+                <div class="pb-7 pl-12 sm:pl-[4.75rem] pr-4 sm:pr-16 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3">
+                  <p class="max-w-2xl text-base leading-relaxed text-charcoal">
+                    Guided titanium and zirconia implants planned digitally for tiny incisions and rapid healing, restoring the natural feel and bite strength of a missing tooth.
+                  </p>
+                  <span class="text-sm font-semibold text-terracotta shrink-0">Starting from ₹22,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 05 -->
+          <div class="treatment-row group border-b border-espresso/20 transition-colors" data-treatment>
+            <button type="button" class="flex w-full items-center justify-between gap-4 py-6 sm:py-7 text-left focus:outline-none" aria-expanded="false">
+              <div class="flex items-center gap-4 sm:gap-8">
+                <span class="num-pebble pebble-blush font-serif text-sm sm:text-base font-semibold tabular-nums">05</span>
+                <span class="font-serif text-2xl sm:text-[2rem] text-espresso group-hover:text-terracotta transition-colors">
+                  Routine Cleaning &amp; Kids Care
+                </span>
+              </div>
+              <div class="flex items-center gap-4 sm:gap-6 shrink-0">
+                <span class="hidden sm:inline text-sm font-medium text-sage">From ₹1,500</span>
+                <span class="treatment-plus inline-flex h-9 w-9 items-center justify-center rounded-full text-espresso">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line x1="7" y1="2" x2="7" y2="12" class="plus-vert transition-opacity duration-200" />
+                    <line x1="2" y1="7" x2="12" y2="7" />
+                  </svg>
+                </span>
+              </div>
+            </button>
+            <div class="treatment-panel">
+              <div class="treatment-panel-inner">
+                <div class="pb-7 pl-12 sm:pl-[4.75rem] pr-4 sm:pr-16 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-3">
+                  <p class="max-w-2xl text-base leading-relaxed text-charcoal">
+                    Warm-water ultrasonic scaling and gentle polishing with zero scraping anxiety, plus unhurried first dental visits that help kids actually look forward to coming back.
+                  </p>
+                  <span class="text-sm font-semibold text-terracotta shrink-0">Starting from ₹1,500</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom CTA Strip -->
+        <div class="mt-14 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <p class="font-serif text-xl sm:text-2xl text-espresso">
+            Unsure which treatment fits? Start with a relaxed, no-tools-first conversation.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 shrink-0">
+            <a href="visit.html" class="btn-3d-coral inline-flex items-center justify-center rounded-full px-7 py-3.5 text-base font-medium text-cream">
+              Book a Gentle Visit
+            </a>
+            <a
+              href="https://wa.me/916280186396?text=Hi%20Marigold%20Dental%2C%20I%20have%20a%20question%20about%20a%20treatment."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-3d-soft inline-flex items-center justify-center rounded-full px-6 py-3.5 text-base font-medium text-espresso"
+            >
+              Ask on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-espresso/15 bg-cream py-10">
+    <div class="mx-auto flex max-w-6xl flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 sm:px-8 lg:px-10 text-sm text-charcoal">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="font-serif text-base text-espresso font-medium">Marigold Dental</span>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <span>Indiranagar, Bengaluru</span>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <a href="tel:+916280186396" class="hover:text-terracotta transition-colors">+91 62801 86396</a>
+        <span aria-hidden="true" class="text-espresso/30">/</span>
+        <span>Tue–Sun, 9:30 AM – 7:30 PM</span>
+      </div>
+      <p class="text-xs text-charcoal/80">&copy; 2026 Marigold Dental Studio. Gentle care only.</p>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/916280186396?text=Hi%20Marigold%20Dental%2C%20I%20have%20a%20quick%20question."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Marigold Dental on WhatsApp"
+    class="btn-3d-emerald fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-medium text-cream"
+  >
+    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="main.js"></script>
+</body>
+</html>
