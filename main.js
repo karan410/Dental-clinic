@@ -1,11 +1,11 @@
 /**
- * Marigold Dental — Multi-Page Interactive Engine
+ * Marigold Dental — Multi-Page & Tabbed Studio Interactive Engine
  *
- * 1. Mobile Navigation Toggle (all pages).
- * 2. Hero Character 60fps Gaze Tracking & Proximity Dental Explorer (index.html).
- * 3. Activity 2: Gentle Polish Mini-Game (index.html).
- * 4. Activity 3: Dental Anxiety Check-In Dial & Comfort Setup Picker (index.html).
- * 5. Expandable Hairline Treatment Rows (treatments.html).
+ * 1. Distributed Studio Activity Tabs (index.html).
+ * 2. Tab 1: Reference-inspired Smile Explorer + Pick Up Mirror Cure Animation.
+ * 3. Tab 2: Nervous Patient 60fps Gaze Tracking + Interactive Action Buttons.
+ * 4. Tab 3: Dental Anxiety Dial & Comfort Setup Picker.
+ * 5. Treatments Hairline Accordion (treatments.html).
  * 6. Booking Form Validation & Direct WhatsApp Redirect (visit.html).
  */
 
@@ -15,27 +15,319 @@
   const WHATSAPP_NUMBER = '916280186396';
 
   /* -------------------------------------------------------------------------- */
-  /* 1. Mobile Navigation Toggle (Shared across all pages)                      */
+  /* 1. Distributed Studio Activity Tabs (index.html)                           */
   /* -------------------------------------------------------------------------- */
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileNav = document.getElementById('mobile-nav');
-  if (mobileMenuBtn && mobileNav) {
-    mobileMenuBtn.addEventListener('click', () => {
-      const isOpen = !mobileNav.classList.contains('hidden');
-      mobileNav.classList.toggle('hidden', isOpen);
-      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+  const tabButtons = Array.from(document.querySelectorAll('[data-activity-tab]'));
+  const tabPanels = Array.from(document.querySelectorAll('[data-activity-panel]'));
+  let activeTabId = 'smile-studio';
+
+  function activateTab(tabId, updateHash) {
+    if (!tabButtons.length || !tabPanels.length) return;
+    activeTabId = tabId;
+
+    tabButtons.forEach((btn) => {
+      const isMatch = btn.dataset.activityTab === tabId;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
     });
 
-    mobileNav.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileNav.classList.add('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    tabPanels.forEach((panel) => {
+      const isMatch = panel.dataset.activityPanel === tabId;
+      panel.classList.toggle('is-active', isMatch);
+      panel.hidden = !isMatch;
+    });
+
+    // Clean up custom cursors whenever switching tabs
+    document.body.classList.remove('mirror-tool-active', 'dental-tool-active');
+    const mirrorCursor = document.getElementById('mirror-cursor');
+    const dentalCursor = document.getElementById('dental-cursor');
+    if (mirrorCursor) mirrorCursor.classList.remove('is-visible');
+    if (dentalCursor) dentalCursor.classList.remove('is-visible');
+
+    if (updateHash && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', `#${tabId}`);
+    }
+  }
+
+  if (tabButtons.length) {
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activateTab(btn.dataset.activityTab, true);
       });
     });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (['smile-studio', 'nervous-patient', 'comfort-checkin'].includes(initialHash)) {
+      activateTab(initialHash, false);
+    }
   }
 
   /* -------------------------------------------------------------------------- */
-  /* 2. Interactive Hero Character (60fps rAF Loop on index.html)               */
+  /* 3. Tab 1: Interactive Smile Explorer & Dental Mirror Tool                  */
+  /* -------------------------------------------------------------------------- */
+  const smileStage = document.getElementById('smile-stage');
+  if (smileStage) {
+    const problemButtons = Array.from(document.querySelectorAll('[data-smile-problem]'));
+    const diagnosisCard = document.getElementById('diagnosis-card');
+    const diagnosisClose = document.getElementById('diagnosis-close');
+    const diagnosisTitle = document.getElementById('diagnosis-title');
+    const diagnosisStatus = document.getElementById('diagnosis-status');
+    const diagnosisTreatment = document.getElementById('diagnosis-treatment');
+    const diagnosisPrice = document.getElementById('diagnosis-price');
+    const diagnosisBookLink = document.getElementById('diagnosis-book-link');
+    const activeChipText = document.getElementById('active-chip-text');
+    const hotspotEl = document.getElementById('tooth-hotspot');
+    const sparkleEl = document.getElementById('smile-sparkle');
+    const mirrorBtn = document.getElementById('pick-mirror-btn');
+    const mirrorBtnLabel = document.getElementById('mirror-btn-label');
+    const resetSmileBtn = document.getElementById('reset-smile-btn');
+    const mirrorCursor = document.getElementById('mirror-cursor');
+    const instructionPill = document.getElementById('smile-instruction-pill');
+
+    const PROBLEMS = {
+      'worn-enamel': {
+        label: 'Worn Enamel',
+        status: 'We can fix this',
+        treatment: 'Veneers & Bonding',
+        price: 'from ₹6,000',
+        concernValue: 'Chipped tooth or smile refresh',
+        x: '46%',
+        y: '58%'
+      },
+      'chipped-edge': {
+        label: 'Chipped Edge',
+        status: 'We can fix this',
+        treatment: 'Feather-Light Bonding',
+        price: 'from ₹3,500',
+        concernValue: 'Chipped tooth or smile refresh',
+        x: '43.5%',
+        y: '58.5%'
+      },
+      'chai-stain': {
+        label: 'Chai & Coffee Stain',
+        status: 'Easy 30-min glow',
+        treatment: 'Sensitivity-Safe Whitening',
+        price: 'from ₹6,000',
+        concernValue: 'Chipped tooth or smile refresh',
+        x: '47.5%',
+        y: '57.5%'
+      },
+      'slightly-crooked': {
+        label: 'Slightly Crooked',
+        status: 'No metal braces needed',
+        treatment: '3D Clear Aligners',
+        price: 'from ₹38,000',
+        concernValue: 'Clear aligners or implants',
+        x: '41%',
+        y: '58%'
+      },
+      'tiny-gap': {
+        label: 'Tiny Tooth Gap',
+        status: 'Seamless & reversible',
+        treatment: 'Composite Edge Sculpt',
+        price: 'from ₹4,000',
+        concernValue: 'Chipped tooth or smile refresh',
+        x: '45%',
+        y: '57%'
+      },
+      'sensitive-molar': {
+        label: 'Sensitive Molar',
+        status: 'Zero-sting soothing care',
+        treatment: 'Warm Desensitizing Seal',
+        price: 'from ₹1,800',
+        concernValue: 'Toothache or sensitivity',
+        x: '51.5%',
+        y: '57.5%'
+      },
+      'plaque-buildup': {
+        label: 'Plaque Buildup',
+        status: 'Zero harsh scraping',
+        treatment: 'Warm-Water Mist Polish',
+        price: 'from ₹1,500',
+        concernValue: 'Routine cleaning & checkup',
+        x: '49.5%',
+        y: '59%'
+      },
+      'dull-shade': {
+        label: 'Dull Enamel Shade',
+        status: 'Natural warm brightness',
+        treatment: 'Enamel Polish & Glow',
+        price: 'from ₹5,500',
+        concernValue: 'Chipped tooth or smile refresh',
+        x: '45.5%',
+        y: '57.5%'
+      }
+    };
+
+    let currentProblemKey = 'worn-enamel';
+    let mirrorPicked = false;
+    const fixedProblems = new Set();
+
+    function saveSelectedConcern(problem) {
+      try {
+        window.sessionStorage.setItem(
+          'marigold_smile_problem',
+          JSON.stringify({ label: problem.label, concernValue: problem.concernValue, treatment: problem.treatment })
+        );
+      } catch (_e) {
+        // Ignore storage errors
+      }
+    }
+
+    function renderProblem(key, shouldPopCard) {
+      const data = PROBLEMS[key];
+      if (!data) return;
+      currentProblemKey = key;
+      const isFixed = fixedProblems.has(key);
+
+      problemButtons.forEach((btn) => {
+        const match = btn.dataset.smileProblem === key;
+        btn.classList.toggle('is-active', match);
+        btn.classList.toggle('is-fixed', fixedProblems.has(btn.dataset.smileProblem));
+        btn.setAttribute('aria-pressed', String(match));
+      });
+
+      if (diagnosisTitle) diagnosisTitle.textContent = data.label;
+      if (diagnosisStatus) {
+        diagnosisStatus.textContent = isFixed ? 'Fixed & sparkling!' : data.status;
+        diagnosisStatus.classList.toggle('text-emerald-700', isFixed);
+      }
+      if (diagnosisTreatment) diagnosisTreatment.textContent = data.treatment;
+      if (diagnosisPrice) diagnosisPrice.textContent = data.price;
+      if (activeChipText) activeChipText.textContent = isFixed ? `${data.label} · Fixed` : data.label;
+
+      if (diagnosisBookLink) {
+        diagnosisBookLink.href = `visit.html?concern=${encodeURIComponent(data.concernValue)}&problem=${encodeURIComponent(data.label)}`;
+      }
+      saveSelectedConcern(data);
+
+      if (hotspotEl) {
+        hotspotEl.style.left = data.x;
+        hotspotEl.style.top = data.y;
+        hotspotEl.classList.add('is-visible');
+        hotspotEl.classList.toggle('is-fixed', isFixed);
+      }
+
+      if (diagnosisCard) {
+        diagnosisCard.classList.remove('is-hidden');
+        if (shouldPopCard) {
+          diagnosisCard.classList.remove('is-popping');
+          void diagnosisCard.offsetWidth;
+          diagnosisCard.classList.add('is-popping');
+        }
+      }
+    }
+
+    function triggerFixAnimation() {
+      const data = PROBLEMS[currentProblemKey];
+      if (!data) return;
+      fixedProblems.add(currentProblemKey);
+      renderProblem(currentProblemKey, true);
+
+      if (sparkleEl) {
+        sparkleEl.style.left = data.x;
+        sparkleEl.style.top = data.y;
+        sparkleEl.classList.remove('is-active');
+        void sparkleEl.offsetWidth;
+        sparkleEl.classList.add('is-active');
+        window.setTimeout(() => sparkleEl.classList.remove('is-active'), 950);
+      }
+
+      if (instructionPill) {
+        instructionPill.textContent = `Nice! ${data.label} polished — tap another problem or book a visit.`;
+      }
+    }
+
+    function setMirrorPicked(picked) {
+      mirrorPicked = picked;
+      if (mirrorBtn) {
+        mirrorBtn.classList.toggle('is-picked', picked);
+        mirrorBtn.setAttribute('aria-pressed', String(picked));
+      }
+      if (mirrorBtnLabel) {
+        mirrorBtnLabel.textContent = picked ? 'Mirror active — sweep tooth' : 'Pick up mirror';
+      }
+      if (!picked) {
+        document.body.classList.remove('mirror-tool-active');
+        if (mirrorCursor) mirrorCursor.classList.remove('is-visible');
+      } else if (instructionPill) {
+        instructionPill.textContent = 'Move the mirror over the glowing tooth spot (or tap it) to fix it!';
+      }
+    }
+
+    problemButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        renderProblem(btn.dataset.smileProblem, true);
+      });
+    });
+
+    if (diagnosisClose && diagnosisCard) {
+      diagnosisClose.addEventListener('click', () => {
+        diagnosisCard.classList.add('is-hidden');
+      });
+    }
+
+    if (mirrorBtn) {
+      mirrorBtn.addEventListener('click', () => {
+        const nextState = !mirrorPicked;
+        setMirrorPicked(nextState);
+        // Touch-friendly fallback: if coarse pointer, also sweep-fix immediately so mobile tap feels magical
+        if (nextState && window.matchMedia('(pointer: coarse)').matches) {
+          triggerFixAnimation();
+        }
+      });
+    }
+
+    if (resetSmileBtn) {
+      resetSmileBtn.addEventListener('click', () => {
+        fixedProblems.clear();
+        setMirrorPicked(false);
+        if (instructionPill) {
+          instructionPill.textContent = 'Tap each problem to see it, then grab the mirror and fix it';
+        }
+        renderProblem('worn-enamel', true);
+      });
+    }
+
+    if (hotspotEl) {
+      hotspotEl.addEventListener('click', () => {
+        if (mirrorPicked) {
+          triggerFixAnimation();
+        } else {
+          setMirrorPicked(true);
+          triggerFixAnimation();
+        }
+      });
+    }
+
+    smileStage.addEventListener('mousemove', (e) => {
+      if (!mirrorPicked || activeTabId !== 'smile-studio') return;
+      document.body.classList.add('mirror-tool-active');
+      if (mirrorCursor) {
+        mirrorCursor.classList.add('is-visible');
+        mirrorCursor.style.transform = `translate3d(${e.clientX - 16}px, ${e.clientY - 16}px, 0)`;
+      }
+
+      if (hotspotEl && !fixedProblems.has(currentProblemKey)) {
+        const rect = hotspotEl.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        if (Math.hypot(e.clientX - cx, e.clientY - cy) <= 44) {
+          triggerFixAnimation();
+        }
+      }
+    });
+
+    smileStage.addEventListener('mouseleave', () => {
+      document.body.classList.remove('mirror-tool-active');
+      if (mirrorCursor) mirrorCursor.classList.remove('is-visible');
+    });
+
+    renderProblem('worn-enamel', false);
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /* 4. Tab 2: Interactive Nervous Patient + Action Buttons                     */
   /* -------------------------------------------------------------------------- */
   const heroSvg = document.getElementById('hero-character');
   if (heroSvg) {
@@ -48,6 +340,10 @@
     const dentalCursor = document.getElementById('dental-cursor');
     const speechBubble = document.getElementById('speech-bubble');
     const speechText = document.getElementById('speech-text');
+
+    const btnTease = document.getElementById('char-btn-tease');
+    const btnTea = document.getElementById('char-btn-tea');
+    const btnCalm = document.getElementById('char-btn-calm');
 
     const PANIC_RADIUS_PX = 110;
     const SPEECH_LINES = [
@@ -69,8 +365,8 @@
       curPanic: 0,
       curPupilScale: 1,
       isPanicked: false,
-      touchActive: false,
-      touchTimerId: null,
+      overrideActive: false,
+      overrideTimerId: null,
       speechTimerId: null,
       speechIndex: 0
     };
@@ -101,13 +397,18 @@
       };
     }
 
-    function startSpeechCycle() {
+    function startSpeechCycle(customLine) {
       if (!speechBubble || !speechText) return;
+      clearInterval(state.speechTimerId);
+      if (customLine) {
+        speechText.textContent = customLine;
+        speechBubble.classList.add('is-visible');
+        return;
+      }
       state.speechIndex = 0;
       speechText.textContent = SPEECH_LINES[state.speechIndex];
       speechBubble.classList.add('is-visible');
 
-      clearInterval(state.speechTimerId);
       state.speechTimerId = window.setInterval(() => {
         state.speechIndex = (state.speechIndex + 1) % SPEECH_LINES.length;
         speechText.textContent = SPEECH_LINES[state.speechIndex];
@@ -124,11 +425,7 @@
     function setPanicMode(active, useCustomCursor) {
       if (state.isPanicked === active) {
         if (active && dentalCursor) {
-          if (useCustomCursor) {
-            document.body.classList.add('dental-tool-active');
-          } else {
-            document.body.classList.remove('dental-tool-active');
-          }
+          document.body.classList.toggle('dental-tool-active', Boolean(useCustomCursor));
           dentalCursor.classList.add('is-visible');
         }
         return;
@@ -136,11 +433,10 @@
 
       state.isPanicked = active;
       if (active) {
+        heroSvg.classList.remove('is-calm');
         heroSvg.classList.add('is-panicked');
         if (dentalCursor) dentalCursor.classList.add('is-visible');
-        if (useCustomCursor) {
-          document.body.classList.add('dental-tool-active');
-        }
+        if (useCustomCursor) document.body.classList.add('dental-tool-active');
         startSpeechCycle();
       } else {
         heroSvg.classList.remove('is-panicked');
@@ -158,18 +454,63 @@
     }
 
     function getMouthScreenCenter() {
-      if (!mouthGroup) return null;
-      const rect = mouthGroup.getBoundingClientRect();
+      const rect = mouthGroup ? mouthGroup.getBoundingClientRect() : null;
+      if (!rect || !rect.width) return null;
       return {
         x: rect.left + rect.width * 0.5,
         y: rect.top + rect.height * 0.5
       };
     }
 
+    if (btnTease) {
+      btnTease.addEventListener('click', () => {
+        const mouthCenter = getMouthScreenCenter();
+        if (!mouthCenter) return;
+        state.overrideActive = true;
+        state.hasPointer = true;
+        state.pointerX = mouthCenter.x + 28;
+        state.pointerY = mouthCenter.y - 10;
+        positionDentalCursor(state.pointerX, state.pointerY, mouthCenter.x, mouthCenter.y);
+        setPanicMode(true, false);
+
+        clearTimeout(state.overrideTimerId);
+        state.overrideTimerId = window.setTimeout(() => {
+          state.overrideActive = false;
+          setPanicMode(false, false);
+        }, 3000);
+      });
+    }
+
+    if (btnTea) {
+      btnTea.addEventListener('click', () => {
+        clearTimeout(state.overrideTimerId);
+        state.overrideActive = true;
+        setPanicMode(false, false);
+        heroSvg.classList.add('is-calm');
+        startSpeechCycle('Ooh, cardamom tea? Wait—maybe this studio is actually nice!');
+        state.overrideTimerId = window.setTimeout(() => {
+          state.overrideActive = false;
+          heroSvg.classList.remove('is-calm');
+          stopSpeechCycle();
+        }, 3200);
+      });
+    }
+
+    if (btnCalm) {
+      btnCalm.addEventListener('click', () => {
+        clearTimeout(state.overrideTimerId);
+        state.overrideActive = false;
+        heroSvg.classList.remove('is-calm');
+        setPanicMode(false, false);
+        startSpeechCycle('Deep breath... Dr. Meera always pauses when I raise my hand.');
+        state.overrideTimerId = window.setTimeout(() => stopSpeechCycle(), 2600);
+      });
+    }
+
     window.addEventListener(
       'mousemove',
       (e) => {
-        if (state.touchActive) return;
+        if (activeTabId !== 'nervous-patient' || state.overrideActive) return;
         state.hasPointer = true;
         state.pointerX = e.clientX;
         state.pointerY = e.clientY;
@@ -178,7 +519,7 @@
     );
 
     document.addEventListener('mouseleave', () => {
-      if (state.touchActive) return;
+      if (state.overrideActive) return;
       state.hasPointer = false;
       setPanicMode(false, false);
     });
@@ -189,21 +530,16 @@
         if (e.pointerType !== 'touch') return;
         const mouthCenter = getMouthScreenCenter();
         if (!mouthCenter) return;
-        const dist = Math.hypot(e.clientX - mouthCenter.x, e.clientY - mouthCenter.y);
-        if (dist <= 165) {
-          state.touchActive = true;
+        if (Math.hypot(e.clientX - mouthCenter.x, e.clientY - mouthCenter.y) <= 165) {
+          state.overrideActive = true;
           state.hasPointer = true;
-          const toolX = mouthCenter.x + 26;
-          const toolY = mouthCenter.y - 10;
-          state.pointerX = toolX;
-          state.pointerY = toolY;
-
-          positionDentalCursor(toolX, toolY, mouthCenter.x, mouthCenter.y);
+          state.pointerX = mouthCenter.x + 26;
+          state.pointerY = mouthCenter.y - 10;
+          positionDentalCursor(state.pointerX, state.pointerY, mouthCenter.x, mouthCenter.y);
           setPanicMode(true, false);
-
-          clearTimeout(state.touchTimerId);
-          state.touchTimerId = window.setTimeout(() => {
-            state.touchActive = false;
+          clearTimeout(state.overrideTimerId);
+          state.overrideTimerId = window.setTimeout(() => {
+            state.overrideActive = false;
             setPanicMode(false, false);
           }, 3000);
         }
@@ -212,91 +548,87 @@
     );
 
     function tick() {
-      const mouthCenter = getMouthScreenCenter();
-
-      if (state.hasPointer && mouthCenter && !state.touchActive) {
-        const distToMouth = Math.hypot(
-          state.pointerX - mouthCenter.x,
-          state.pointerY - mouthCenter.y
-        );
-
-        if (distToMouth <= PANIC_RADIUS_PX) {
-          setPanicMode(true, true);
-          positionDentalCursor(state.pointerX, state.pointerY, mouthCenter.x, mouthCenter.y);
-        } else {
-          setPanicMode(false, false);
+      if (activeTabId === 'nervous-patient') {
+        const mouthCenter = getMouthScreenCenter();
+        if (state.hasPointer && mouthCenter && !state.overrideActive) {
+          const distToMouth = Math.hypot(
+            state.pointerX - mouthCenter.x,
+            state.pointerY - mouthCenter.y
+          );
+          if (distToMouth <= PANIC_RADIUS_PX) {
+            setPanicMode(true, true);
+            positionDentalCursor(state.pointerX, state.pointerY, mouthCenter.x, mouthCenter.y);
+          } else {
+            setPanicMode(false, false);
+          }
+        } else if (state.overrideActive && state.isPanicked && mouthCenter) {
+          positionDentalCursor(mouthCenter.x + 28, mouthCenter.y - 10, mouthCenter.x, mouthCenter.y);
         }
-      } else if (state.touchActive && mouthCenter) {
-        positionDentalCursor(mouthCenter.x + 26, mouthCenter.y - 10, mouthCenter.x, mouthCenter.y);
-      }
 
-      const targetSvg = state.hasPointer
-        ? clientToSvgPoint(state.pointerX, state.pointerY)
-        : { x: 210, y: 184 };
+        const targetSvg = state.hasPointer
+          ? clientToSvgPoint(state.pointerX, state.pointerY)
+          : { x: 210, y: 184 };
 
-      const maxRx = state.isPanicked ? 8.2 : 7.6;
-      const maxRy = state.isPanicked ? 9.5 : 8.5;
+        const maxRx = state.isPanicked ? 8.2 : 7.6;
+        const maxRy = state.isPanicked ? 9.5 : 8.5;
 
-      const targetLeft = state.hasPointer
-        ? computeEyeOffset(168, 184, targetSvg.x, targetSvg.y, maxRx, maxRy)
-        : { x: 0, y: 0 };
-      const targetRight = state.hasPointer
-        ? computeEyeOffset(252, 184, targetSvg.x, targetSvg.y, maxRx, maxRy)
-        : { x: 0, y: 0 };
+        const targetLeft = state.hasPointer
+          ? computeEyeOffset(168, 184, targetSvg.x, targetSvg.y, maxRx, maxRy)
+          : { x: 0, y: 0 };
+        const targetRight = state.hasPointer
+          ? computeEyeOffset(252, 184, targetSvg.x, targetSvg.y, maxRx, maxRy)
+          : { x: 0, y: 0 };
 
-      const eyeLerp = state.isPanicked ? 0.28 : 0.16;
-      state.curEyeLX = lerp(state.curEyeLX, targetLeft.x, eyeLerp);
-      state.curEyeLY = lerp(state.curEyeLY, targetLeft.y, eyeLerp);
-      state.curEyeRX = lerp(state.curEyeRX, targetRight.x, eyeLerp);
-      state.curEyeRY = lerp(state.curEyeRY, targetRight.y, eyeLerp);
+        const eyeLerp = state.isPanicked ? 0.28 : 0.16;
+        state.curEyeLX = lerp(state.curEyeLX, targetLeft.x, eyeLerp);
+        state.curEyeLY = lerp(state.curEyeLY, targetLeft.y, eyeLerp);
+        state.curEyeRX = lerp(state.curEyeRX, targetRight.x, eyeLerp);
+        state.curEyeRY = lerp(state.curEyeRY, targetRight.y, eyeLerp);
 
-      const headTargetX = state.hasPointer ? clamp((targetSvg.x - 210) * 0.022, -6, 6) : 0;
-      const headTargetY = state.hasPointer ? clamp((targetSvg.y - 200) * 0.018, -5, 5) : 0;
-      const headTargetRot = state.hasPointer ? clamp((targetSvg.x - 210) * 0.01, -2.5, 2.5) : 0;
+        const headTargetX = state.hasPointer ? clamp((targetSvg.x - 210) * 0.022, -6, 6) : 0;
+        const headTargetY = state.hasPointer ? clamp((targetSvg.y - 200) * 0.018, -5, 5) : 0;
+        const headTargetRot = state.hasPointer ? clamp((targetSvg.x - 210) * 0.01, -2.5, 2.5) : 0;
 
-      state.curHeadX = lerp(state.curHeadX, headTargetX, 0.1);
-      state.curHeadY = lerp(state.curHeadY, headTargetY, 0.1);
-      state.curHeadRot = lerp(state.curHeadRot, headTargetRot, 0.1);
+        state.curHeadX = lerp(state.curHeadX, headTargetX, 0.1);
+        state.curHeadY = lerp(state.curHeadY, headTargetY, 0.1);
+        state.curHeadRot = lerp(state.curHeadRot, headTargetRot, 0.1);
+        state.curPanic = lerp(state.curPanic, state.isPanicked ? 1 : 0, 0.22);
+        state.curPupilScale = lerp(state.curPupilScale, state.isPanicked ? 0.72 : 1, 0.22);
 
-      state.curPanic = lerp(state.curPanic, state.isPanicked ? 1 : 0, 0.22);
-      state.curPupilScale = lerp(state.curPupilScale, state.isPanicked ? 0.72 : 1, 0.22);
+        if (charHead) {
+          charHead.setAttribute(
+            'transform',
+            `translate(${state.curHeadX.toFixed(2)}, ${state.curHeadY.toFixed(2)}) rotate(${state.curHeadRot.toFixed(2)} 210 210)`
+          );
+        }
+        if (pupilLeft) {
+          pupilLeft.setAttribute(
+            'transform',
+            `translate(${(168 + state.curEyeLX).toFixed(2)}, ${(184 + state.curEyeLY).toFixed(2)}) scale(${state.curPupilScale.toFixed(3)}) translate(-168, -184)`
+          );
+        }
+        if (pupilRight) {
+          pupilRight.setAttribute(
+            'transform',
+            `translate(${(252 + state.curEyeRX).toFixed(2)}, ${(184 + state.curEyeRY).toFixed(2)}) scale(${state.curPupilScale.toFixed(3)}) translate(-252, -184)`
+          );
+        }
 
-      if (charHead) {
-        charHead.setAttribute(
-          'transform',
-          `translate(${state.curHeadX.toFixed(2)}, ${state.curHeadY.toFixed(2)}) rotate(${state.curHeadRot.toFixed(2)} 210 210)`
-        );
-      }
-
-      if (pupilLeft) {
-        pupilLeft.setAttribute(
-          'transform',
-          `translate(${(168 + state.curEyeLX).toFixed(2)}, ${(184 + state.curEyeLY).toFixed(2)}) scale(${state.curPupilScale.toFixed(3)}) translate(-168, -184)`
-        );
-      }
-
-      if (pupilRight) {
-        pupilRight.setAttribute(
-          'transform',
-          `translate(${(252 + state.curEyeRX).toFixed(2)}, ${(184 + state.curEyeRY).toFixed(2)}) scale(${state.curPupilScale.toFixed(3)}) translate(-252, -184)`
-        );
-      }
-
-      const gazeBrowY = clamp((state.curEyeLY + state.curEyeRY) * 0.18, -2.2, 2.2);
-      const panicLift = -10.5 * state.curPanic;
-      const panicTilt = 11 * state.curPanic;
-
-      if (browLeft) {
-        browLeft.setAttribute(
-          'transform',
-          `translate(0, ${(gazeBrowY + panicLift).toFixed(2)}) rotate(${(-panicTilt).toFixed(2)} 167 151)`
-        );
-      }
-      if (browRight) {
-        browRight.setAttribute(
-          'transform',
-          `translate(0, ${(gazeBrowY + panicLift).toFixed(2)}) rotate(${panicTilt.toFixed(2)} 253 151)`
-        );
+        const gazeBrowY = clamp((state.curEyeLY + state.curEyeRY) * 0.18, -2.2, 2.2);
+        const panicLift = -10.5 * state.curPanic;
+        const panicTilt = 11 * state.curPanic;
+        if (browLeft) {
+          browLeft.setAttribute(
+            'transform',
+            `translate(0, ${(gazeBrowY + panicLift).toFixed(2)}) rotate(${(-panicTilt).toFixed(2)} 167 151)`
+          );
+        }
+        if (browRight) {
+          browRight.setAttribute(
+            'transform',
+            `translate(0, ${(gazeBrowY + panicLift).toFixed(2)}) rotate(${panicTilt.toFixed(2)} 253 151)`
+          );
+        }
       }
 
       window.requestAnimationFrame(tick);
@@ -306,79 +638,7 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /* 3. Activity 2: Gentle Polish Mini-Activity (index.html)                    */
-  /* -------------------------------------------------------------------------- */
-  const polishStage = document.getElementById('polish-activity');
-  if (polishStage) {
-    const spots = Array.from(polishStage.querySelectorAll('.polish-spot'));
-    const sparkles = Array.from(polishStage.querySelectorAll('.tooth-sparkle'));
-    const polishCount = document.getElementById('polish-count');
-    const polishNote = document.getElementById('polish-note');
-    const polishReset = document.getElementById('polish-reset');
-
-    const SPOT_NOTES = {
-      stain: 'Warm-water ultrasonic mist lifts chai and coffee tint gently—zero harsh scraping.',
-      crumb: 'Soft air-polishing brushes away trapped snacks in seconds without poking sensitive gums.',
-      plaque: 'Smooth pearl polishing seals tiny rough spots so teeth feel glassy and calm.'
-    };
-
-    let cleanedSet = new Set();
-
-    function updatePolishUI(lastKey) {
-      const count = cleanedSet.size;
-      if (polishCount) polishCount.textContent = `${count} of ${spots.length} gently polished`;
-
-      if (count === spots.length) {
-        if (polishNote) {
-          polishNote.textContent =
-            'All clean! That took zero scary drills—just warm mist and soft polish. Ready for the real thing?';
-        }
-        sparkles.forEach((s) => s.classList.add('is-visible'));
-        if (polishReset) polishReset.classList.remove('hidden');
-      } else if (lastKey && SPOT_NOTES[lastKey]) {
-        if (polishNote) polishNote.textContent = SPOT_NOTES[lastKey];
-      }
-    }
-
-    spots.forEach((spot) => {
-      const cleanSpot = () => {
-        const key = spot.dataset.spot;
-        if (cleanedSet.has(key)) return;
-        cleanedSet.add(key);
-        spot.classList.add('is-cleaned');
-        spot.setAttribute('aria-pressed', 'true');
-        updatePolishUI(key);
-      };
-
-      spot.addEventListener('click', cleanSpot);
-      spot.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          cleanSpot();
-        }
-      });
-    });
-
-    if (polishReset) {
-      polishReset.addEventListener('click', () => {
-        cleanedSet = new Set();
-        spots.forEach((s) => {
-          s.classList.remove('is-cleaned');
-          s.setAttribute('aria-pressed', 'false');
-        });
-        sparkles.forEach((s) => s.classList.remove('is-visible'));
-        if (polishCount) polishCount.textContent = `0 of ${spots.length} gently polished`;
-        if (polishNote) {
-          polishNote.textContent =
-            'Tap any of the 3 spots on our 3D tooth to see how gentle warm-water mist handles them.';
-        }
-        polishReset.classList.add('hidden');
-      });
-    }
-  }
-
-  /* -------------------------------------------------------------------------- */
-  /* 4. Activity 3: Dental Anxiety Dial & Comfort Setup Picker (index.html)     */
+  /* 5. Tab 3: Dental Anxiety Dial & Comfort Setup Picker                       */
   /* -------------------------------------------------------------------------- */
   const anxietySlider = document.getElementById('anxiety-slider');
   const comfortPills = Array.from(document.querySelectorAll('.comfort-pill'));
@@ -412,7 +672,6 @@
     function syncComfortState() {
       const level = anxietySlider ? Number(anxietySlider.value) : 6;
       const copy = getAnxietyCopy(level);
-
       if (anxietyScoreLabel) anxietyScoreLabel.textContent = copy.badge;
       if (anxietyMessage) anxietyMessage.textContent = copy.text;
 
@@ -426,7 +685,7 @@
           JSON.stringify({ anxietyLevel: level, comforts: comfortsList })
         );
       } catch (_e) {
-        // Ignore storage errors in private contexts
+        // Ignore storage errors
       }
 
       if (comfortWhatsAppBtn) {
@@ -435,9 +694,7 @@
       }
     }
 
-    if (anxietySlider) {
-      anxietySlider.addEventListener('input', syncComfortState);
-    }
+    if (anxietySlider) anxietySlider.addEventListener('input', syncComfortState);
 
     comfortPills.forEach((pill) => {
       pill.addEventListener('click', () => {
@@ -460,7 +717,7 @@
   }
 
   /* -------------------------------------------------------------------------- */
-  /* 5. Treatments Editorial Hairline Accordion (treatments.html)               */
+  /* 6. Treatments Editorial Hairline Accordion (treatments.html)               */
   /* -------------------------------------------------------------------------- */
   const treatmentRows = Array.from(document.querySelectorAll('[data-treatment]'));
   if (treatmentRows.length) {
@@ -494,20 +751,16 @@
       });
 
       if (supportsHover) {
-        row.addEventListener('mouseenter', () => {
-          setRowOpen(row, true);
-        });
+        row.addEventListener('mouseenter', () => setRowOpen(row, true));
         row.addEventListener('mouseleave', () => {
-          if (row.dataset.pinned !== 'true') {
-            setRowOpen(row, false);
-          }
+          if (row.dataset.pinned !== 'true') setRowOpen(row, false);
         });
       }
     });
   }
 
   /* -------------------------------------------------------------------------- */
-  /* 6. Booking Form Validation & Direct WhatsApp Redirect (visit.html)         */
+  /* 7. Booking Form Validation & Direct WhatsApp Redirect (visit.html)         */
   /* -------------------------------------------------------------------------- */
   const bookingForm = document.getElementById('booking-form');
   if (bookingForm) {
@@ -517,19 +770,35 @@
     const whatsappFallbackLink = document.getElementById('whatsapp-redirect-link');
     const comfortBanner = document.getElementById('saved-comfort-banner');
     const comfortBannerText = document.getElementById('saved-comfort-text');
+    const concernSelect = document.getElementById('patient-concern');
 
     let savedSetupNote = '';
+
+    // Pre-fill concern from Smile Explorer query params or saved comfort setup
+    const params = new URLSearchParams(window.location.search);
+    const paramConcern = params.get('concern');
+    const paramProblem = params.get('problem');
+
+    if (paramConcern && concernSelect) {
+      concernSelect.value = paramConcern;
+    }
+
     try {
-      const raw = window.sessionStorage.getItem('marigold_comfort_setup');
-      if (raw) {
-        const parsed = JSON.parse(raw);
+      const rawComfort = window.sessionStorage.getItem('marigold_comfort_setup');
+      const noteParts = [];
+      if (paramProblem) noteParts.push(`Smile focus: ${paramProblem}`);
+      if (rawComfort) {
+        const parsed = JSON.parse(rawComfort);
         if (parsed && (parsed.anxietyLevel || (parsed.comforts && parsed.comforts.length))) {
           const comforts = parsed.comforts && parsed.comforts.length ? parsed.comforts.join(', ') : 'Gentle pace';
-          savedSetupNote = `Anxiety ${parsed.anxietyLevel || 5}/10 · Comforts: ${comforts}`;
-          if (comfortBanner && comfortBannerText) {
-            comfortBannerText.textContent = savedSetupNote;
-            comfortBanner.classList.remove('hidden');
-          }
+          noteParts.push(`Anxiety ${parsed.anxietyLevel || 6}/10 · Comforts: ${comforts}`);
+        }
+      }
+      if (noteParts.length) {
+        savedSetupNote = noteParts.join(' | ');
+        if (comfortBanner && comfortBannerText) {
+          comfortBannerText.textContent = savedSetupNote;
+          comfortBanner.classList.remove('hidden');
         }
       }
     } catch (_e) {
@@ -578,12 +847,10 @@
 
       if (formConfirmation) {
         formConfirmation.classList.remove('hidden');
-        window.requestAnimationFrame(() => {
-          formConfirmation.classList.add('is-visible');
-        });
+        window.requestAnimationFrame(() => formConfirmation.classList.add('is-visible'));
       }
 
-      // Redirect directly to WhatsApp with the filled form pre-populated
+      // Direct redirect to WhatsApp with the filled form ready to send
       window.location.href = whatsappUrl;
     });
   }

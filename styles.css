@@ -1,16 +1,27 @@
-/* Marigold Dental — Colorful 3D Tactile Editorial Styles & Animations */
+/* Marigold Dental — Luminous Cobalt, Frosted Glass & Tactile 3D Studio Styles */
 
-/* Tactile 3D Brand Orb */
-.brand-orb {
-  background: radial-gradient(circle at 32% 28%, #FFE291 0%, #F3A833 55%, #D9682B 100%);
+:root {
+  --cobalt: #3560DF;
+  --cobalt-dark: #2247B8;
+  --cobalt-light: #648DF5;
+  --ice: #EEF3FE;
+  --porcelain: #F6F8FC;
+  --obsidian: #141824;
+  --slate: #525B70;
+}
+
+/* Brand 3D Cobalt Tooth Mark */
+.brand-orb-blue {
+  background: linear-gradient(145deg, #5F89F8 0%, #3159D6 65%, #1E3FA8 100%);
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.7),
-    0 3px 6px rgba(217, 104, 43, 0.35);
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    0 4px 10px -2px rgba(49, 89, 214, 0.45);
 }
 
 /* Active Header Link Underline */
 .nav-link-active {
-  color: #E45B3E;
+  color: #274EC8;
+  font-weight: 600;
   position: relative;
 }
 
@@ -19,46 +30,92 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
+  bottom: -5px;
   height: 2px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #E45B3E, #F3A833);
+  background: linear-gradient(90deg, #3560DF, #6B94FA);
 }
 
-/* Tactile 3D Sculpted Pill Buttons */
-.btn-3d-coral {
-  background: linear-gradient(180deg, #EE6B4E 0%, #DA4B2F 100%);
+/* Frosted Glass Surface */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 44px -14px rgba(20, 38, 92, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-dock {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 12px 32px -8px rgba(20, 38, 92, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* Tactile 3D Buttons — Every Button Pulls Smooth Spring Motion */
+.btn-3d-cobalt {
+  background: linear-gradient(180deg, #4B76EE 0%, #2C53CA 100%);
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 0.45),
-    0 5px 0 #A22E18,
-    0 14px 26px -8px rgba(218, 75, 47, 0.48);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+    0 4px 0 #1B3999,
+    0 14px 26px -8px rgba(44, 83, 202, 0.45);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.btn-3d-coral:hover {
+.btn-3d-cobalt:hover {
   transform: translateY(-2px);
-  filter: brightness(1.04);
+  filter: brightness(1.05);
   box-shadow:
     inset 0 2px 4px rgba(255, 255, 255, 0.55),
-    0 7px 0 #A22E18,
-    0 18px 30px -8px rgba(218, 75, 47, 0.54);
+    0 6px 0 #1B3999,
+    0 18px 30px -8px rgba(44, 83, 202, 0.52);
 }
 
-.btn-3d-coral:active {
-  transform: translateY(3px);
+.btn-3d-cobalt:active {
+  transform: translateY(3px) scale(0.98);
   box-shadow:
     inset 0 2px 2px rgba(255, 255, 255, 0.3),
-    0 2px 0 #A22E18,
-    0 6px 12px -4px rgba(218, 75, 47, 0.36);
+    0 1px 0 #1B3999,
+    0 6px 12px -4px rgba(44, 83, 202, 0.36);
+}
+
+.btn-3d-obsidian {
+  background: linear-gradient(180deg, #252A38 0%, #11141D 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    0 4px 0 #07090E,
+    0 12px 24px -8px rgba(17, 20, 29, 0.42);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-3d-obsidian:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.25),
+    0 6px 0 #07090E,
+    0 16px 28px -8px rgba(17, 20, 29, 0.48);
+}
+
+.btn-3d-obsidian:active {
+  transform: translateY(3px) scale(0.98);
+  box-shadow:
+    0 1px 0 #07090E,
+    0 6px 12px -4px rgba(17, 20, 29, 0.35);
 }
 
 .btn-3d-emerald {
-  background: linear-gradient(180deg, #2B8D78 0%, #1C6354 100%);
+  background: linear-gradient(180deg, #249178 0%, #156B57 100%);
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 0.38),
-    0 4px 0 #104136,
-    0 12px 22px -6px rgba(28, 99, 84, 0.45);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.18s ease;
+    0 4px 0 #0D473A,
+    0 12px 22px -6px rgba(21, 107, 87, 0.45);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-3d-emerald:hover {
@@ -66,66 +123,281 @@
   filter: brightness(1.05);
   box-shadow:
     inset 0 2px 4px rgba(255, 255, 255, 0.45),
-    0 6px 0 #104136,
-    0 16px 26px -6px rgba(28, 99, 84, 0.5);
+    0 6px 0 #0D473A,
+    0 16px 26px -6px rgba(21, 107, 87, 0.5);
 }
 
 .btn-3d-emerald:active {
-  transform: translateY(2px);
+  transform: translateY(2px) scale(0.98);
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.25),
-    0 2px 0 #104136,
-    0 6px 12px -4px rgba(28, 99, 84, 0.35);
+    0 2px 0 #0D473A,
+    0 6px 12px -4px rgba(21, 107, 87, 0.35);
 }
 
 .btn-3d-soft {
-  background: linear-gradient(180deg, #FFFDF9 0%, #F4E6D3 100%);
-  border: 1px solid rgba(31, 24, 21, 0.14);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EDF2FD 100%);
+  border: 1px solid rgba(53, 96, 223, 0.18);
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.8),
-    0 3px 0 rgba(31, 24, 21, 0.14);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    0 3px 0 rgba(53, 96, 223, 0.16);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .btn-3d-soft:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.9),
-    0 4px 0 rgba(31, 24, 21, 0.16);
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    0 5px 0 rgba(53, 96, 223, 0.2);
 }
 
-/* Tactile 3D Comfort Pills for Activity 3 */
-.comfort-pill {
-  background: linear-gradient(180deg, #FFFDF9 0%, #F5E7D6 100%);
-  border: 1.5px solid rgba(31, 24, 21, 0.18);
+.btn-3d-soft:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+/* Activity Tab Switcher Pills */
+.activity-tab-btn {
+  color: #525B70;
+  background: transparent;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.activity-tab-btn:hover {
+  color: #141824;
+  transform: translateY(-1px);
+}
+
+.activity-tab-btn.is-active {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #4B76EE 0%, #2C53CA 100%);
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.85),
-    0 4px 0 rgba(31, 24, 21, 0.14);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    inset 0 2px 3px rgba(255, 255, 255, 0.42),
+    0 4px 0 #1B3999,
+    0 10px 20px -6px rgba(44, 83, 202, 0.45);
+}
+
+/* Animated Tab Panels */
+.activity-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(12px) scale(0.99);
+}
+
+.activity-panel.is-active {
+  display: block;
+  animation: tab-reveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tab-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reference-Inspired Hero Stage & Circular Problem Buttons */
+.smile-stage {
+  box-shadow:
+    0 28px 60px -18px rgba(22, 43, 108, 0.34),
+    0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.problem-orb-btn {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  color: #2D55CC;
+  box-shadow:
+    0 8px 18px -4px rgba(20, 38, 92, 0.25),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.problem-orb-btn:hover {
+  transform: scale(1.12) translateY(-2px);
+  background: #FFFFFF;
+  box-shadow:
+    0 12px 24px -4px rgba(44, 83, 202, 0.38),
+    0 0 0 3px rgba(96, 140, 248, 0.28);
+}
+
+.problem-orb-btn:active {
+  transform: scale(0.94);
+}
+
+.problem-orb-btn.is-active {
+  background: linear-gradient(180deg, #4F7AF0 0%, #2B52C9 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.9);
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 4px rgba(79, 122, 240, 0.32),
+    0 12px 24px -4px rgba(43, 82, 201, 0.5);
+}
+
+.problem-orb-btn.is-fixed {
+  background: linear-gradient(180deg, #2B9B82 0%, #17725E 100%);
+  color: #FFFFFF;
+}
+
+/* Tooltip next to problem orb on hover */
+.orb-tooltip {
+  opacity: 0;
+  transform: translateX(6px) scale(0.94);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.problem-orb-wrap:hover .orb-tooltip {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.orb-tooltip-right {
+  transform: translateX(-6px) scale(0.94);
+}
+
+.problem-orb-wrap:hover .orb-tooltip-right {
+  transform: translateX(0) scale(1);
+}
+
+/* Tooth Hotspot Marker directly on the Smile Photo */
+.tooth-hotspot {
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tooth-hotspot.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hotspot-pulse {
+  animation: hotspot-ping 1.7s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes hotspot-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Diagnosis Card Slide/Pop Animation */
+.diagnosis-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.diagnosis-card.is-popping {
+  animation: card-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.diagnosis-card.is-hidden {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.95);
+  pointer-events: none;
+}
+
+@keyframes card-pop {
+  0% {
+    transform: scale(0.96) translateY(6px);
+  }
+  55% {
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Sparkle Burst when Mirror Fixes a Spot */
+.smile-sparkle {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3) rotate(-25deg);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.smile-sparkle.is-active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.15) rotate(0deg);
+}
+
+/* Custom Dental Mirror Cursor (Tab 1) & Explorer Cursor (Tab 2) */
+body.mirror-tool-active,
+body.mirror-tool-active * {
+  cursor: none !important;
+}
+
+body.dental-tool-active,
+body.dental-tool-active * {
+  cursor: none !important;
+}
+
+.mirror-cursor,
+.dental-cursor {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  will-change: transform, opacity;
+}
+
+.mirror-cursor.is-visible,
+.dental-cursor.is-visible {
+  opacity: 1;
+}
+
+/* Mirror Pill Active State */
+.mirror-dock-btn.is-picked {
+  background: linear-gradient(180deg, #4B76EE 0%, #2C53CA 100%);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.4),
+    0 4px 14px rgba(44, 83, 202, 0.45);
+}
+
+/* Tactile Comfort Pills (Tab 3) */
+.comfort-pill {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF3FE 100%);
+  border: 1.5px solid rgba(53, 96, 223, 0.2);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    0 4px 0 rgba(53, 96, 223, 0.16);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .comfort-pill:hover {
   transform: translateY(-2px);
 }
 
-.comfort-pill.is-selected {
-  background: linear-gradient(180deg, #2B8D78 0%, #1C6354 100%);
-  border-color: #104136;
-  color: #FCF7F0;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.35),
-    0 4px 0 #104136,
-    0 10px 18px -6px rgba(28, 99, 84, 0.38);
+.comfort-pill:active {
+  transform: translateY(2px) scale(0.97);
 }
 
-/* Tactile 3D Range Slider for Anxiety Dial */
+.comfort-pill.is-selected {
+  background: linear-gradient(180deg, #4B76EE 0%, #2C53CA 100%);
+  border-color: #1B3999;
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.4),
+    0 4px 0 #1B3999,
+    0 10px 20px -6px rgba(44, 83, 202, 0.42);
+}
+
+/* Tactile Range Slider (Tab 3) */
 .anxiety-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 12px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #329A83 0%, #F3A833 50%, #E45B3E 100%);
-  box-shadow: inset 0 2px 4px rgba(31, 24, 21, 0.22);
+  background: linear-gradient(90deg, #249178 0%, #5882F2 52%, #E45B3E 100%);
+  box-shadow: inset 0 2px 4px rgba(20, 24, 36, 0.22);
   outline: none;
   cursor: pointer;
 }
@@ -136,82 +408,34 @@
   width: 28px;
   height: 28px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FCF7F0 65%, #EAD8C3 100%);
-  border: 2.5px solid #1F1815;
-  box-shadow: 0 4px 0 #1F1815, 0 8px 16px rgba(31, 24, 21, 0.25);
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F6F8FC 65%, #DCE5FA 100%);
+  border: 2.5px solid #141824;
+  box-shadow: 0 4px 0 #141824, 0 8px 16px rgba(20, 24, 36, 0.22);
   transition: transform 0.15s ease;
 }
 
 .anxiety-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.08);
+  transform: scale(1.09);
 }
 
 .anxiety-slider::-moz-range-thumb {
   width: 28px;
   height: 28px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FCF7F0 65%, #EAD8C3 100%);
-  border: 2.5px solid #1F1815;
-  box-shadow: 0 4px 0 #1F1815, 0 8px 16px rgba(31, 24, 21, 0.25);
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F6F8FC 65%, #DCE5FA 100%);
+  border: 2.5px solid #141824;
+  box-shadow: 0 4px 0 #141824, 0 8px 16px rgba(20, 24, 36, 0.22);
 }
 
-/* Activity 2: Interactive Polish Spot Animation */
-.polish-spot {
-  cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.polish-spot:hover {
-  transform: scale(1.14);
-}
-
-.polish-spot.is-cleaned {
-  opacity: 0;
-  transform: scale(0.2);
-  pointer-events: none;
-}
-
-.tooth-sparkle {
-  opacity: 0;
-  transform: scale(0.4);
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tooth-sparkle.is-visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* Soft 3D Headline & Quote Depth */
-.headline-3d {
-  text-shadow: 0 3px 0 rgba(243, 168, 51, 0.32);
-}
-
-.quote-3d {
-  text-shadow: 0 4px 0 rgba(228, 91, 62, 0.22);
-}
-
-.quote-3d-sage {
-  text-shadow: 0 4px 0 rgba(31, 110, 93, 0.22);
-}
-
-.quote-3d-lavender {
-  text-shadow: 0 4px 0 rgba(122, 110, 194, 0.22);
-}
-
-/* 3D Layered Arch Photo Depth */
+/* 3D Layered Arch Photo Depth (Dr. Meera & Visit Pages) */
 .arch-3d {
   box-shadow:
-    0 24px 44px -16px rgba(31, 24, 21, 0.24),
-    0 8px 18px -8px rgba(228, 91, 62, 0.2),
-    inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    0 24px 48px -16px rgba(22, 43, 108, 0.26),
+    0 8px 20px -8px rgba(53, 96, 223, 0.22),
+    inset 0 2px 4px rgba(255, 255, 255, 0.75);
 }
 
-/* Colorful 3D Pebble Number Badges in Treatments List */
+/* Colorful 3D Pebble Number Badges (Treatments & Dr. Meera) */
 .num-pebble {
   display: inline-flex;
   align-items: center;
@@ -219,80 +443,70 @@
   width: 2.35rem;
   height: 2.35rem;
   border-radius: 9999px;
-  color: #FCF7F0;
+  color: #FFFFFF;
   flex-shrink: 0;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .treatment-row:hover .num-pebble,
 .treatment-row.is-open .num-pebble {
-  transform: translateY(-2px) scale(1.06);
+  transform: translateY(-2px) scale(1.07);
 }
 
-.pebble-coral {
-  background: linear-gradient(145deg, #F07358 0%, #D94E32 100%);
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 4px 0 #A5321D, 0 8px 14px -4px rgba(217, 78, 50, 0.4);
+.pebble-cobalt {
+  background: linear-gradient(145deg, #5F89F8 0%, #2C53CA 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.48), 0 4px 0 #1A3693, 0 8px 14px -4px rgba(44, 83, 202, 0.4);
 }
 
-.pebble-marigold {
-  color: #1F1815;
-  background: linear-gradient(145deg, #FFD067 0%, #EB9B21 100%);
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.65), 0 4px 0 #B9720D, 0 8px 14px -4px rgba(235, 155, 33, 0.42);
+.pebble-sky {
+  background: linear-gradient(145deg, #6FC4EE 0%, #2C87C4 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.5), 0 4px 0 #1B6091, 0 8px 14px -4px rgba(44, 135, 196, 0.38);
 }
 
 .pebble-emerald {
-  background: linear-gradient(145deg, #329A83 0%, #1C6656 100%);
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.4), 0 4px 0 #11453A, 0 8px 14px -4px rgba(28, 102, 86, 0.4);
+  background: linear-gradient(145deg, #32A68C 0%, #166D5A 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.42), 0 4px 0 #0D4A3D, 0 8px 14px -4px rgba(22, 109, 90, 0.4);
 }
 
-.pebble-lavender {
-  background: linear-gradient(145deg, #988DE0 0%, #6D60B8 100%);
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 4px 0 #4B3F91, 0 8px 14px -4px rgba(109, 96, 184, 0.4);
+.pebble-indigo {
+  background: linear-gradient(145deg, #8B83EC 0%, #584EC1 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 4px 0 #3C3394, 0 8px 14px -4px rgba(88, 78, 193, 0.4);
 }
 
-.pebble-blush {
-  background: linear-gradient(145deg, #F7AE9B 0%, #DE725C 100%);
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.5), 0 4px 0 #AC4B38, 0 8px 14px -4px rgba(222, 114, 92, 0.4);
+.pebble-coral {
+  background: linear-gradient(145deg, #F07A60 0%, #D95136 100%);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), 0 4px 0 #9E301B, 0 8px 14px -4px rgba(217, 81, 54, 0.38);
 }
 
 /* Tactile 3D Plus Orb in Treatments */
 .treatment-plus {
-  background: linear-gradient(180deg, #FFFDF9 0%, #F1DFC9 100%);
-  border: 1px solid rgba(31, 24, 21, 0.16);
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8EFFC 100%);
+  border: 1px solid rgba(53, 96, 223, 0.22);
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.8),
-    0 3px 0 rgba(31, 24, 21, 0.14);
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    0 3px 0 rgba(53, 96, 223, 0.16);
   transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
 }
 
 .treatment-row.is-open .treatment-plus {
-  background: linear-gradient(180deg, #EE6B4E 0%, #D94B2F 100%);
-  border-color: #A22E18;
-  color: #FCF7F0;
-  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.4), 0 3px 0 #A22E18;
+  background: linear-gradient(180deg, #4B76EE 0%, #2C53CA 100%);
+  border-color: #1B3999;
+  color: #FFFFFF;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.4), 0 3px 0 #1B3999;
 }
 
-/* Smooth underline-only inputs (no boxes) */
+/* Smooth underline-only inputs */
 .underline-input {
   border: none;
-  border-bottom: 1.5px solid rgba(31, 24, 21, 0.28);
+  border-bottom: 1.5px solid rgba(20, 24, 36, 0.24);
   border-radius: 0;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .underline-input:focus {
   outline: none;
-  border-bottom-color: #E45B3E;
-  box-shadow: 0 2px 0 0 rgba(228, 91, 62, 0.5);
-}
-
-/* Warm editorial color grading for Unsplash photography */
-.warm-photo {
-  filter: sepia(0.08) saturate(1.03) contrast(1.02) brightness(1.02);
-}
-
-.warm-studio-photo {
-  filter: sepia(0.14) saturate(0.98) hue-rotate(-5deg) brightness(1.01);
+  border-bottom-color: #3560DF;
+  box-shadow: 0 2px 0 0 rgba(53, 96, 223, 0.4);
 }
 
 /* Treatments accordion smooth grid height transition */
@@ -314,7 +528,28 @@
   opacity: 0;
 }
 
-/* Floating 3D Orbs around Hero Character */
+/* Tab 2: Nervous Character Animations */
+.speech-bubble {
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transform-origin: bottom left;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.speech-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#char-head,
+#char-eyebrows,
+#brow-left,
+#brow-right,
+#pupil-left,
+#pupil-right {
+  will-change: transform;
+}
+
 .float-orb-slow {
   animation: orb-bob 4.6s ease-in-out infinite;
 }
@@ -341,46 +576,6 @@
   }
 }
 
-/* Custom Dental Explorer Cursor */
-body.dental-tool-active,
-body.dental-tool-active * {
-  cursor: none !important;
-}
-
-.dental-cursor {
-  opacity: 0;
-  transition: opacity 0.14s ease;
-  will-change: transform, opacity;
-}
-
-.dental-cursor.is-visible {
-  opacity: 1;
-}
-
-/* Speech Bubble Pop */
-.speech-bubble {
-  opacity: 0;
-  transform: translateY(8px) scale(0.92);
-  transform-origin: bottom left;
-  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.speech-bubble.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-/* Character Expressive States */
-#char-head,
-#char-eyebrows,
-#brow-left,
-#brow-right,
-#pupil-left,
-#pupil-right {
-  will-change: transform;
-}
-
-/* Subtle nervous sweat drop bobbing */
 .sweat-drop {
   animation: sweat-pulse 3.2s ease-in-out infinite;
   transform-origin: 279px 154px;
@@ -397,10 +592,13 @@ body.dental-tool-active * {
   }
 }
 
-/* Panicked Tooth Tremble Keyframe */
 #hero-character.is-panicked #char-mouth-group {
   animation: tooth-tremble 0.11s linear infinite;
   transform-origin: 210px 274px;
+}
+
+#hero-character.is-calm #char-mouth-group {
+  transform: scaleY(0.92);
 }
 
 @keyframes tooth-tremble {
@@ -421,7 +619,6 @@ body.dental-tool-active * {
   }
 }
 
-/* Tear Streams & Falling Glistening Drops */
 #char-tears {
   opacity: 0;
   transition: opacity 0.24s ease;
@@ -483,14 +680,14 @@ body.dental-tool-active * {
   transform: translateY(0);
 }
 
-/* Respect reduced motion gently while still preserving interactive cues */
 @media (prefers-reduced-motion: reduce) {
   #hero-character.is-panicked #char-mouth-group {
     animation-duration: 0.35s;
   }
   .sweat-drop,
   .float-orb-slow,
-  .float-orb-reverse {
+  .float-orb-reverse,
+  .hotspot-pulse {
     animation: none;
   }
 }
